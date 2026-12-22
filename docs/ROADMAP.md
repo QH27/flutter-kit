@@ -6,6 +6,7 @@ Cập nhật 2026-12-22.
 
 - **Giai đoạn 0 (chuẩn bị cho agent): xong, đã duyệt 2026-12-22.** Đã cài 12 skill ngoài, viết 4 skill riêng, `CLAUDE.md` và `docs/`.
 - Git: giai đoạn 0 đã commit trên nhánh `main`; remote `origin` trỏ tới `https://github.com/QH27/flutter-kit.git`.
+- Tiến độ từng mục: `PROGRESS.md` ở gốc repo.
 - Máy chưa có Flutter và Dart: `flutter` và `dart` không có trên PATH. Vì vậy chưa thêm Dart MCP server. Người dùng tự cài Flutter và tự thêm Dart MCP (đã chốt 2026-12-22), xem bước 1 và 2 của giai đoạn 1.
 - Lệnh `claude` cũng không có trên PATH của shell mà agent dùng, nên chưa chạy được `claude mcp add` hay `claude mcp list` từ agent.
 - Không tự sang giai đoạn tiếp theo khi chưa được duyệt.
@@ -27,7 +28,7 @@ Việc cần làm:
    - Gốc: `material_ui`, `cupertino_ui`, `motor` (khóa `^2.0.0`).
    - `example/`: `flutter_riverpod`, `go_router`, `dio`, `flutter_secure_storage`, `freezed_annotation`, `json_annotation`; dev: `build_runner`, `freezed`, `json_serializable`.
    - Trước mỗi package, kiểm lại ngày phát hành, hỗ trợ Flutter 3.50 và `material_ui`. Bản trên pub.dev mới hơn bảng thì cập nhật bảng.
-9. Kiểm `motor` 2.0.0 không import `package:flutter/material.dart` hay `package:flutter/cupertino.dart`: đọc mã nguồn trên GitHub, hoặc trong pub cache (ngoài thư mục repo, phải hỏi trước).
+9. Kiểm `motor` 2.0.0 không import `package:flutter/material.dart` hay `package:flutter/cupertino.dart`: đọc mã nguồn trên GitHub, hoặc trong pub cache (ngoài thư mục repo, phải hỏi trước). Đã làm 2026-12-22: không file nào import, chi tiết ở `PROGRESS.md` mục 1.9.
 10. `analysis_options.yaml` ở gốc và `example/`: bật `strict-casts`, `strict-inference`, `strict-raw-types`; loại `**/*.g.dart` và `**/*.freezed.dart`.
 11. Android trong `example/`: `minSdk` tối thiểu 24, theo yêu cầu của `flutter_secure_storage` 11.
 12. Chạy `dart run skills@ get` để xem package nào có kèm skill chính thức (chưa kiểm chứng). Đọc phần trợ giúp của lệnh trước để chắc nó hỏi chọn chứ không tự cài; pub.dev còn ghi lệnh `dart run skills@ list`. Hỏi trước khi chọn cài skill nào.

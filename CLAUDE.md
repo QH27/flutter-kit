@@ -26,7 +26,8 @@ App `example/` vừa là gallery xem thử từng widget, vừa là app mẫu ch
 
 | File | Đọc khi |
 |---|---|
-| `docs/ROADMAP.md` | Đầu mỗi phiên: trạng thái, giai đoạn hiện tại, điều kiện xong |
+| `PROGRESS.md` | Đầu mỗi phiên, cùng `git diff`: mục nào DONE, BLOCKED, đang làm |
+| `docs/ROADMAP.md` | Trước khi làm một giai đoạn: việc cần làm và điều kiện xong |
 | `docs/SCOPE.md` | Trước khi làm một mục; tick sau khi xong |
 | `docs/ARCHITECTURE.md` | Trước khi tạo file hay thêm package: thư mục, chiều phụ thuộc, theme, API client, animation, bảng quyết định |
 | `docs/API_CONTRACT.md` | Trước khi viết model, repository, interceptor. Không sửa ở repo này; muốn đổi thì sửa ở `nest-kit` |

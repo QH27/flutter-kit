@@ -191,7 +191,7 @@ Mỗi loại đúng một công cụ:
 |---|---|---|---|---|---|---|---|
 | `material_ui` | 1.14.0 | ≈2026-12-15 | flutter.dev | Dart ≥3.13 | Có | Chính nó | `lib/`, `example/` |
 | `cupertino_ui` | 1.1.8 | ≈2026-12-08 | flutter.dev | Dart ≥3.13 | Có | Chính nó | `lib/`, `example/` |
-| `motor` | 2.0.0 | ≈2026-12-10 | whynotmake.it | Dart ≥3.5, Flutter ≥3.32 | Theo ràng buộc: có | Không phụ thuộc Material/Cupertino package; chưa đọc từng file trong `lib/src` | `lib/` |
+| `motor` | 2.0.0 | ≈2026-12-10 | whynotmake.it | Dart ≥3.5, Flutter ≥3.32 | Theo ràng buộc: có | Không phụ thuộc và không import Material/Cupertino; đã đọc đủ 39 file trong `lib/` ở tag `motor-v2.0.0` | `lib/` |
 | `flutter_riverpod` | 3.5.0 | 2026-11-06 | dash-overflow.net | Dart ≥3.12 | Có | 3.5.0 đã chuyển import sang `material_ui` | `example/` |
 | `go_router` | 18.2.1 | ≈2026-12-15 | flutter.dev | Dart ≥3.12, Flutter ≥3.44 | Có | 18.0.0 đã chuyển sang `material_ui`/`cupertino_ui` | `example/` |
 | `dio` | 5.11.1 | ≈2026-09 | flutter.cn | Dart ≥2.18 | Có | Dart thuần, không dùng UI | `example/` |
@@ -205,7 +205,7 @@ Mỗi loại đúng một công cụ:
 
 Ghi chú:
 
-- `motor`: 2.0.0 là major mới, có nhiều thay đổi phá vỡ so với 1.x (xem MIGRATION.md của package). Bằng chứng duy nhất về 3.50 là pub.dev phân tích package bằng Flutter 3.50.3 / Dart 3.14.3 (150/160 điểm). CI của package chạy Flutter 3.32 và kênh stable, không ghim 3.50. `motor` không tự đọc cài đặt giảm chuyển động; repo xử lý bằng getter ở mục 6. `MotionDraggable` đã tách sang package `motor_widgets`, chưa dùng.
+- `motor`: 2.0.0 là major mới, có nhiều thay đổi phá vỡ so với 1.x (xem MIGRATION.md của package). Bằng chứng duy nhất về 3.50 là pub.dev phân tích package bằng Flutter 3.50.3 / Dart 3.14.3 (150/160 điểm). Mã nguồn ở tag `motor-v2.0.0` (commit `ab59ed0`) chỉ import các thư viện `animation`, `foundation`, `gestures`, `physics`, `rendering`, `scheduler`, `widgets` của `package:flutter/` (kiểm 2026-12-22). CI của package chạy Flutter 3.32 và kênh stable, không ghim 3.50. `motor` không tự đọc cài đặt giảm chuyển động; repo xử lý bằng getter ở mục 6. `MotionDraggable` đã tách sang package `motor_widgets`, chưa dùng.
 - `freezed` 4: class phải là `abstract` hoặc `sealed`; không dùng `final` trong tham số constructor.
 - `flutter_secure_storage` 11: `sharedPreferencesName` bị thay bằng `storageNamespace`.
 - Không thêm `riverpod_lint`: trên pub.dev nó ghi "unverified uploader" và trỏ tới repo khác với các package Riverpod còn lại.
