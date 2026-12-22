@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npx -y skills@1.12.2 add flutter/agent-plugins --skill flutter-add-widget-preview flutter-add-widget-test flutter-add-integration-test flutter-build-responsive-layout flutter-fix-layout-issues flutter-setup-declarative-routing flutter-setup-localization dart-add-unit-test dart-run-static-analysis dart-fix-runtime-errors dart-resolve-package-conflicts dart-use-pattern-matching -a claude-code -y)",
+      "Bash(npx -y skills@1.12.2 list)",
+      "Bash(flutter --version)",
+      "Bash(dart --version)",
+      "Bash(flutter doctor)",
+      "Bash(node -v)",
+      "Bash(git --version)",
+      "Bash(claude mcp list)",
+      "PowerShell(npx -y skills@1.12.2 add flutter/agent-plugins --skill flutter-add-widget-preview flutter-add-widget-test flutter-add-integration-test flutter-build-responsive-layout flutter-fix-layout-issues flutter-setup-declarative-routing flutter-setup-localization dart-add-unit-test dart-run-static-analysis dart-fix-runtime-errors dart-resolve-package-conflicts dart-use-pattern-matching -a claude-code -y)",
+      "PowerShell(npx -y skills@1.12.2 list)",
+      "PowerShell(flutter --version)",
+      "PowerShell(dart --version)",
+      "PowerShell(flutter doctor)",
+      "PowerShell(node -v)",
+      "PowerShell(git --version)",
+      "PowerShell(claude mcp list)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/docs/**)",
+      "WebFetch(domain:docs.flutter.dev)",
+      "WebFetch(domain:flutter.dev)",
+      "WebFetch(domain:dart.dev)",
+      "WebFetch(domain:api.flutter.dev)",
+      "WebFetch(domain:pub.dev)",
+      "WebFetch(domain:riverpod.dev)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "PowerShell(git commit *)",
+      "Bash(git push *)",
+      "PowerShell(git push *)",
+      "Bash(npm install -g *)",
+      "PowerShell(npm install -g *)",
+      "Bash(npm i -g *)",
+      "PowerShell(npm i -g *)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+      "Edit(.env)",
+      "Edit(.env.*)",
+      "Edit(!.env.example)"
+    ]
+  }
+}
