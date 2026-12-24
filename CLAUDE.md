@@ -37,7 +37,7 @@ Skill riêng trong `.claude/skills/`: `add-widget`, `add-animation`, `add-featur
 
 ## Lệnh thường dùng
 
-Tất cả lệnh dưới đây (chưa kiểm chứng): máy đã có Flutter nhưng chưa có project.
+Các lệnh từ `flutter pub get` tới `build_runner` đã chạy được ngày 2026-12-24. Bốn lệnh cuối (chưa kiểm chứng): ba lệnh cần điện thoại Android và lệnh Widget Preview.
 
 ```
 flutter pub get                               # ở gốc, lặp lại trong example/

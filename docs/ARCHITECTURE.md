@@ -1,6 +1,6 @@
 # Kiến trúc
 
-Cập nhật 2026-12-22. File này quy định chỗ đặt code, chiều phụ thuộc và cách làm cho từng loại việc. Mỗi việc chỉ có một cách làm. Muốn đổi thì sửa file này trước, ghi vào bảng quyết định ở cuối.
+Cập nhật 2026-12-24. File này quy định chỗ đặt code, chiều phụ thuộc và cách làm cho từng loại việc. Mỗi việc chỉ có một cách làm. Muốn đổi thì sửa file này trước, ghi vào bảng quyết định ở cuối.
 
 ## 1. Repo là gì
 
@@ -185,32 +185,36 @@ Mỗi loại đúng một công cụ:
 
 ## 10. Package đã kiểm
 
-Đọc trên pub.dev ngày 2026-12-22. Ngày có dấu ≈ là suy từ dòng "x ngày trước" trên pub.dev. "Hỗ trợ 3.50" nghĩa là ràng buộc SDK cho phép Flutter 3.50 / Dart 3.14; chưa package nào được chạy thử trên máy này.
+Kiểm lại qua API của pub.dev ngày 2026-12-24, ngay trước khi thêm vào project. Phiên bản trong bảng khớp `pubspec.lock` của gốc và `example/`. "Hỗ trợ 3.50" nghĩa là ràng buộc SDK cho phép Flutter 3.50 / Dart 3.14; chưa package nào được chạy thử trên điện thoại. Riêng `lottie` chưa thêm, số liệu đọc ngày 2026-12-22 và ngày có dấu ≈ là suy từ dòng "x ngày trước".
 
 | Package | Bản mới nhất | Ngày | Publisher | Ràng buộc SDK | Hỗ trợ 3.50 | Quan hệ với `material_ui` | Đặt ở |
 |---|---|---|---|---|---|---|---|
-| `material_ui` | 1.14.0 | ≈2026-12-15 | flutter.dev | Dart ≥3.13 | Có | Chính nó | `lib/`, `example/` |
-| `cupertino_ui` | 1.1.8 | ≈2026-12-08 | flutter.dev | Dart ≥3.13 | Có | Chính nó | `lib/`, `example/` |
-| `motor` | 2.0.0 | ≈2026-12-10 | whynotmake.it | Dart ≥3.5, Flutter ≥3.32 | Theo ràng buộc: có | Không phụ thuộc và không import Material/Cupertino; đã đọc đủ 39 file trong `lib/` ở tag `motor-v2.0.0` | `lib/` |
-| `flutter_riverpod` | 3.5.0 | 2026-11-06 | dash-overflow.net | Dart ≥3.12 | Có | 3.5.0 đã chuyển import sang `material_ui` | `example/` |
-| `go_router` | 18.2.1 | ≈2026-12-15 | flutter.dev | Dart ≥3.12, Flutter ≥3.44 | Có | 18.0.0 đã chuyển sang `material_ui`/`cupertino_ui` | `example/` |
-| `dio` | 5.11.1 | ≈2026-09 | flutter.cn | Dart ≥2.18 | Có | Dart thuần, không dùng UI | `example/` |
-| `flutter_secure_storage` | 11.2.0 | 2026-09-16 | steenbakker.dev | Dart ≥3.8, Flutter không ghi | Theo ràng buộc Dart: có | Plugin native, không dùng UI. Android `minSdk` 24 | `example/` |
+| `material_ui` | 1.14.0 | 2026-12-14 | flutter.dev | Dart ≥3.13, Flutter ≥3.47 | Có | Chính nó | `lib/`, `example/` |
+| `cupertino_ui` | 1.1.8 | 2026-12-07 | flutter.dev | Dart ≥3.13, Flutter ≥3.47 | Có | Chính nó | `lib/`, `example/` |
+| `motor` | 2.0.0 | 2026-12-10 | whynotmake.it | Dart ≥3.5, Flutter ≥3.32 | Theo ràng buộc: có | Không phụ thuộc và không import Material/Cupertino; đã đọc đủ 39 file trong `lib/` ở tag `motor-v2.0.0` | `lib/` |
+| `flutter_riverpod` | 3.5.0 | 2026-11-06 | dash-overflow.net | Dart ≥3.12, Flutter ≥3.0 | Có | 3.5.0 đã chuyển import sang `material_ui` | `example/` |
+| `go_router` | 18.2.1 | 2026-12-14 | flutter.dev | Dart ≥3.12, Flutter ≥3.44 | Có | 18.0.0 đã chuyển sang `material_ui`/`cupertino_ui` | `example/` |
+| `dio` | 5.11.1 | 2026-09-04 | flutter.cn | Dart ≥2.18 | Có | Dart thuần, không dùng UI | `example/` |
+| `flutter_secure_storage` | 11.2.0 | 2026-09-16 | steenbakker.dev | Dart ≥3.8, Flutter ≥3.19 | Theo ràng buộc: có | Plugin native, không dùng UI. Android `minSdk` 24 | `example/` |
 | `freezed` | 4.0.3 | 2026-10-17 | dash-overflow.net | Dart ≥3.13 | Có | Sinh code, không dùng UI | `example/` (dev) |
 | `freezed_annotation` | 3.1.0 | 2025-07-02 | dash-overflow.net | Dart ≥3.0 | Có | Không dùng UI | `example/` |
-| `json_serializable` | 6.15.2 | ≈2026-10 | google.dev | Dart ≥3.12 | Có | Sinh code | `example/` (dev) |
-| `json_annotation` | 4.12.0 | ≈2026-05 | google.dev | Dart ≥3.9 | Có | Không dùng UI | `example/` |
-| `build_runner` | 2.17.2 | ≈2026-12-16 | tools.dart.dev | Dart ≥3.11 | Có | Công cụ; 2.17.0 đã bị retract | `example/` (dev) |
+| `json_serializable` | 6.15.2 | 2026-10-20 | google.dev | Dart ≥3.12 | Có | Sinh code | `example/` (dev) |
+| `json_annotation` | 4.12.0 | 2026-05-15 | google.dev | Dart ≥3.9 | Có | Không dùng UI | `example/` |
+| `build_runner` | 2.17.2 | 2026-12-16 | tools.dart.dev | Dart ≥3.11 | Có | Công cụ; 2.17.0 đã bị retract | `example/` (dev) |
+| `cupertino_icons` | 1.0.9 | 2026-03-25 | flutter.dev | Dart ≥3.9 | Có | Font icon, không phụ thuộc package nào | `example/` |
+| `flutter_lints` | 6.0.0 | 2025-05-27 | flutter.dev | Dart ≥3.8 | Có | Bộ luật lint, không dùng UI | gốc (dev), `example/` (dev) |
 | `lottie` | 3.8.2 | ≈2026-11-02 | xaha.dev | Dart ≥3.13, Flutter ≥3.47 | Có | Không khai báo `material_ui`; kéo theo `http` và `archive` | Chưa thêm |
 
 Ghi chú:
 
 - `motor`: 2.0.0 là major mới, có nhiều thay đổi phá vỡ so với 1.x (xem MIGRATION.md của package). Bằng chứng duy nhất về 3.50 là pub.dev phân tích package bằng Flutter 3.50.3 / Dart 3.14.3 (150/160 điểm). Mã nguồn ở tag `motor-v2.0.0` (commit `ab59ed0`) chỉ import các thư viện `animation`, `foundation`, `gestures`, `physics`, `rendering`, `scheduler`, `widgets` của `package:flutter/` (kiểm 2026-12-22). CI của package chạy Flutter 3.32 và kênh stable, không ghim 3.50. `motor` không tự đọc cài đặt giảm chuyển động; repo xử lý bằng getter ở mục 6. `MotionDraggable` đã tách sang package `motor_widgets`, chưa dùng.
+- `cupertino_icons` và `flutter_lints` có sẵn trong bản mẫu của `flutter create`. `cupertino_icons` giữ `^1.0.8` như bản mẫu của Flutter 3.50.4, dù pub.dev đã có 2.0.0.
+- `cupertino_ui` đã khai báo ở gốc. `example/` chưa khai báo; thêm khi code trong `example/` import nó.
 - `freezed` 4: class phải là `abstract` hoặc `sealed`; không dùng `final` trong tham số constructor.
 - `flutter_secure_storage` 11: `sharedPreferencesName` bị thay bằng `storageNamespace`.
 - Không thêm `riverpod_lint`: trên pub.dev nó ghi "unverified uploader" và trỏ tới repo khác với các package Riverpod còn lại.
 - `riverpod_annotation` 4.0.8 và `riverpod_generator` 4.0.10 chỉ cần nếu chuyển sang codegen cho Riverpod; hiện repo viết provider tay.
-- Công cụ `skills` 1.1.0 (labs.dart.dev) cài skill đi kèm package bằng `dart run skills@ get`. Đây là công cụ dòng lệnh, không phải dependency.
+- Công cụ `skills` 1.1.0 (labs.dart.dev) cài skill đi kèm package bằng `dart run skills@ get`. Đây là công cụ dòng lệnh, không phải dependency. Chạy thử ngày 2026-12-24 với các package trong bảng: không package nào kèm skill.
 
 ## 11. Bảng quyết định
 

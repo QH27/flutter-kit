@@ -13,8 +13,9 @@ Cập nhật 2026-12-24. File này theo dõi từng mục của `docs/ROADMAP.md
 - Giai đoạn 0: commit `15deacf`, đã push lên `origin/main`.
 - 1.1: Flutter 3.50.4 (Dart 3.14.4) đã cài và chạy được, xem E4.
 - Android Studio, Android SDK và license đã đạt trong `flutter doctor`, xem E5.
+- 1.3 đến 1.8 và 1.10 đến 1.12: project gốc và `example/` đã tạo, package đã thêm, analyzer strict đã bật, `flutter analyze` và `flutter test` sạch ở cả hai nơi (E6), build Android được (E7).
 - 1.9: `motor` 2.0.0 không import Material/Cupertino của SDK, đã đọc đủ 39/39 file ở tag `motor-v2.0.0`.
-- `PROGRESS.md` và kết quả 1.9 đã commit lên `main` ngày 2026-12-22, chưa push.
+- Các commit sau `15deacf` chưa push.
 
 ### Đang làm
 
@@ -23,11 +24,12 @@ Cập nhật 2026-12-24. File này theo dõi từng mục của `docs/ROADMAP.md
 ### Tiếp theo
 
 - 1.2: người dùng thêm Dart MCP.
-- 1.3 đến 1.12 theo thứ tự, khi người dùng đồng ý bắt đầu. Các mục này không cần điện thoại. Sau đó chạy phần kiểm cuối.
+- 1.X: cắm điện thoại rồi chạy `cd example; flutter run`.
+- Giai đoạn 2, khi giai đoạn 1 đạt đủ điều kiện và được duyệt.
 
 ### Lỗi đang điều tra
 
-- Không có.
+- Không có. Lỗi cài NDK đã xử lý, xem E7.
 
 ## Bằng chứng dùng chung
 
@@ -47,7 +49,7 @@ where.exe flutter dart -> INFO: Could not find files for the given pattern(s).
 claude : The term 'claude' is not recognized as the name of a cmdlet, function, script file, or operable program.
 ```
 
-**E3. Lệnh kiểm cuối không chạy được** (2026-12-22, ở gốc repo). Từ 2026-12-23 đã có Flutter (E4), nhưng chưa có project nên chưa chạy lại.
+**E3. Lệnh kiểm cuối không chạy được** (2026-12-22, ở gốc repo). Đã giải quyết ngày 2026-12-24, xem E6.
 
 ```
 == flutter analyze (ở gốc) ==
@@ -83,7 +85,49 @@ Dart SDK version: 3.14.4 (stable) (Tue Dec 15 00:00:34 2026 -0800) on "windows_x
     • All Android licenses accepted.
 ```
 
-Chưa kiểm chứng: build app Android, vì chưa có project; chạy trên điện thoại, vì chưa cắm điện thoại.
+Chưa kiểm chứng: chạy trên điện thoại, vì chưa cắm điện thoại. Build app Android: xem E7.
+
+**E6. Project đã tạo, analyze và test sạch** (2026-12-24).
+
+- `git status` sạch trước khi tạo, ở commit `616d4f3`. Hai lệnh `flutter create` của 1.4 và 1.5 đều exit 0.
+- Ngay sau đó, `git diff --stat -- CLAUDE.md docs .claude PROGRESS.md SETUP_PROMPT.md skills-lock.json` không in gì: không file có sẵn nào bị đổi. `docs/ARCHITECTURE.md` (mục 10) và `CLAUDE.md` (phần lệnh) được sửa có chủ đích sau bước này.
+- `dart fix --dry-run --code=migrate_design_widgets .` báo `Nothing to fix!`: bản mẫu của Flutter 3.50.4 đã import `material_ui`. Tìm import cũ trong `lib/`, `test/`, `example/lib/`, `example/test/` không có kết quả.
+- Mức tối thiểu trong `pubspec.yaml`: Flutter 3.50.2 và Dart 3.14.2, là bản Dart đi kèm Flutter 3.50.2.
+- So bằng script: 14 package trong bảng ở mục 10 của `docs/ARCHITECTURE.md` khớp phiên bản trong `pubspec.lock` của gốc và `example/`. Dòng còn lại là `lottie`, chưa thêm.
+- `skills get` chạy trong một bản sao tạm ngoài repo, báo `No skills found.`
+
+```
+dart format --set-exit-if-changed .  -> Formatted 4 files (0 changed)
+flutter analyze (gốc)                -> No issues found!
+flutter analyze (example/)           -> No issues found!
+flutter test (gốc)                   -> 1 test, All tests passed!
+flutter test (example/)              -> 1 test, All tests passed!
+```
+
+Hai test này là test mẫu của `flutter create` (class `Calculator` và app đếm số). Chúng chỉ chứng minh project chạy được; giai đoạn 2 thay bằng test thật.
+
+`cd example; dart run build_runner build` cũng exit 0 (`wrote 0 outputs`, vì chưa có model nào).
+
+**E7. Build Android chạy được, sau khi xử lý lỗi cài NDK** (2026-12-24). Kịch bản: `cd example; flutter build apk --debug --target-platform android-arm64`.
+
+- **Phát hiện:** lần đầu dừng ở `Android sdkmanager did not install NDK 28.2.13676358`. Ngay trước đó `sdkmanager` in `Package ndk not found. Package 28.2.13676358 not found.`: tên gói `ndk;28.2.13676358` bị tách làm hai.
+- **Bằng chứng:** cho `sdkmanager.bat` gọi một file giả chỉ in lại tham số. Tên gói không có ngoặc kép thì file đó nhận `"ndk" "28.2.13676358"`; có ngoặc kép thì nhận `"ndk/28.2.13676358"`.
+- **Nguyên nhân gốc:** hàm `maybeHandleToolNdkProvisioning` trong `FlutterPluginUtils.kt` của Flutter 3.50.4 truyền tên gói không có ngoặc kép, còn `sdkmanager.bat` của command-line tools 24.0 tách tham số ở dấu `;`. Không phải lỗi của repo.
+- **Cách sửa:** cài sẵn đúng bản NDK bằng lệnh `android`. Flutter thấy NDK đã có thì bỏ qua bước lỗi. Không sửa file nào trong repo.
+- **Kiểm chứng:** chạy lại đúng kịch bản, exit 0. Gradle tự cài thêm Platform 35 và CMake 3.22.1, cùng license `android-sdk-license`.
+
+```
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+package: name='com.example.example' versionCode='1' versionName='1.0.0' ... compileSdkVersion='36'
+minSdkVersion:'24'
+targetSdkVersion:'36'
+```
+
+Nâng Flutter lên bản cần NDK khác thì lỗi này có thể lặp lại. Khi đó chạy lệnh dưới với phiên bản ghi trong thông báo lỗi:
+
+```powershell
+& "$env:ANDROID_HOME\cmdline-tools\latest\bin\android.exe" --no-metrics "--sdk=$env:ANDROID_HOME" sdk install ndk/28.2.13676358
+```
 
 ## Chi tiết
 
@@ -93,17 +137,17 @@ Chưa kiểm chứng: build app Android, vì chưa có project; chạy trên đi
 |---|---|---|---|
 | 1.1 | Cài Flutter 3.50.x, tối thiểu 3.50.2 | DONE | Flutter 3.50.4, Dart 3.14.4: E4. |
 | 1.2 | Thêm Dart MCP server | BLOCKED | Người dùng chạy `claude mcp add` trong terminal của họ, vì shell của agent không có lệnh `claude` (E2). `.mcp.json` chưa có. |
-| 1.3 | `git status` sạch trước khi tạo project | TODO | Kiểm ngay trước 1.4. |
-| 1.4 | `flutter create --template=package --project-name flutter_kit .` | TODO | Làm khi người dùng đồng ý bắt đầu. |
-| 1.5 | `flutter create --org com.example --platforms android,ios example`, thêm path dependency | TODO | Cần 1.4. |
-| 1.6 | So `git diff` của `CLAUDE.md`, `docs/`, `.claude/skills/` | TODO | Cần 1.4 và 1.5. |
-| 1.7 | `dart fix --apply --code=migrate_design_widgets` | TODO | Cần project từ 1.4 và 1.5. |
-| 1.8 | Thêm package, kiểm lại pub.dev ngay lúc thêm | TODO | Cần `pubspec.yaml` từ 1.4 và 1.5. |
+| 1.3 | `git status` sạch trước khi tạo project | DONE | Sạch ở commit `616d4f3`: E6. |
+| 1.4 | `flutter create --template=package --project-name flutter_kit .` | DONE | Exit 0: E6. README, CHANGELOG và LICENSE còn là bản mẫu; license do người dùng chọn. |
+| 1.5 | `flutter create --org com.example --platforms android,ios example`, thêm path dependency | DONE | Exit 0; `example/pubspec.yaml` có `flutter_kit` với `path: ../`: E6. |
+| 1.6 | So `git diff` của `CLAUDE.md`, `docs/`, `.claude/skills/` | DONE | Không file nào đổi: E6. |
+| 1.7 | `dart fix --apply --code=migrate_design_widgets` | DONE | Chạy `--dry-run` báo không có gì để sửa nên không cần `--apply`: E6. |
+| 1.8 | Thêm package, kiểm lại pub.dev ngay lúc thêm | DONE | Bảng package đã cập nhật và khớp `pubspec.lock`: E6. |
 | 1.9 | Kiểm `motor` 2.0.0 không import `package:flutter/material.dart` hay `package:flutter/cupertino.dart` | DONE | Xem mục "Bằng chứng cho 1.9" bên dưới. |
-| 1.10 | `analysis_options.yaml` với 3 cờ strict | TODO | File do `flutter create` sinh ra ở 1.4 và 1.5. |
-| 1.11 | Android `minSdk` tối thiểu 24 | TODO | Cần `example/android/` từ 1.5. |
-| 1.12 | `dart run skills@ get` | TODO | Cần project. Chọn cài skill nào là quyết định của người dùng. |
-| 1.X | Điều kiện "Xong khi" của giai đoạn 1 | TODO | Cần 1.2 đến 1.12, và điện thoại Android đã cắm (đang chờ người dùng). Android SDK đã đạt: E5. |
+| 1.10 | `analysis_options.yaml` với 3 cờ strict | DONE | Đặt ở gốc và `example/`, `flutter analyze` sạch: E6. |
+| 1.11 | Android `minSdk` tối thiểu 24 | DONE | Mặc định của Flutter 3.50.4 đã là 24, nên không sửa file; đọc từ APK: E7. |
+| 1.12 | `dart run skills@ get` | DONE | Không package nào kèm skill, nên không có gì để chọn: E6. |
+| 1.X | Điều kiện "Xong khi" của giai đoạn 1 | TODO | Còn hai điều kiện, đều chờ người dùng: Dart MCP (1.2) và `flutter run` trên điện thoại Android. Các điều kiện khác đã đạt: E4, E6. |
 
 **Bằng chứng cho 1.9** (2026-12-22):
 
@@ -127,5 +171,5 @@ Chưa kiểm chứng: build app Android, vì chưa có project; chạy trên đi
 
 | Lệnh | Trạng thái | Lý do và bằng chứng |
 |---|---|---|
-| `flutter analyze` | TODO | Chưa có project (1.4, 1.5). Lần chạy ngày 2026-12-22 lỗi vì chưa có Flutter: E3. |
-| `flutter test` | TODO | Chưa có project (1.4, 1.5). Lần chạy ngày 2026-12-22 lỗi vì chưa có Flutter: E3. |
+| `flutter analyze` | Đạt ở giai đoạn 1 | Chạy lại sau bản build Android ngày 2026-12-24, sạch ở gốc và `example/`: E6. Chạy lại ở cuối mỗi giai đoạn. |
+| `flutter test` | Đạt ở giai đoạn 1 | Như trên. Mới chỉ có test mẫu: E6. |
