@@ -37,7 +37,7 @@ Skill riêng trong `.claude/skills/`: `add-widget`, `add-animation`, `add-featur
 
 ## Lệnh thường dùng
 
-Tất cả lệnh dưới đây (chưa kiểm chứng): máy chưa cài Flutter và chưa có project.
+Tất cả lệnh dưới đây (chưa kiểm chứng): máy đã có Flutter nhưng chưa có project.
 
 ```
 flutter pub get                               # ở gốc, lặp lại trong example/
@@ -46,15 +46,15 @@ flutter analyze
 flutter test                                  # test của lib/
 cd example; flutter test                      # test của example/
 cd example; dart run build_runner build       # sinh code freezed và json_serializable
-cd example; flutter run                       # chạy gallery trên Android emulator
+cd example; flutter run                       # chạy gallery trên điện thoại Android
 cd example; flutter run --profile             # đo animation
-cd example; flutter test integration_test     # cần Android emulator đang chạy
+cd example; flutter test integration_test     # cần điện thoại Android đang cắm USB
 flutter widget-preview start                  # Widget Preview, mở trên Chrome
 ```
 
 Đã chạy được: `npx -y skills@1.12.2 list` để liệt kê skill cài ngoài.
 
-Dart MCP server chưa được thêm vì máy chưa có Dart. Skill nào nhắc công cụ MCP như `analyze_files`, `hot_reload` hay `get_widget_tree` thì dùng lệnh CLI tương ứng ở trên.
+Dart MCP server chưa được thêm, xem mục 1.2 trong `PROGRESS.md`. Skill nào nhắc công cụ MCP như `analyze_files`, `hot_reload` hay `get_widget_tree` thì dùng lệnh CLI tương ứng ở trên.
 
 ## Cấu trúc và đặt tên
 

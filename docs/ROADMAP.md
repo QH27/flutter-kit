@@ -2,12 +2,14 @@
 
 ## Trạng thái
 
-Cập nhật 2026-12-22.
+Cập nhật 2026-12-23.
 
 - **Giai đoạn 0 (chuẩn bị cho agent): xong, đã duyệt 2026-12-22.** Đã cài 12 skill ngoài, viết 4 skill riêng, `CLAUDE.md` và `docs/`.
 - Git: giai đoạn 0 đã commit trên nhánh `main`; remote `origin` trỏ tới `https://github.com/QH27/flutter-kit.git`.
 - Tiến độ từng mục: `PROGRESS.md` ở gốc repo.
-- Máy chưa có Flutter và Dart: `flutter` và `dart` không có trên PATH. Vì vậy chưa thêm Dart MCP server. Người dùng tự cài Flutter và tự thêm Dart MCP (đã chốt 2026-12-22), xem bước 1 và 2 của giai đoạn 1.
+- Flutter 3.50.4 (Dart 3.14.4) đã cài ngày 2026-12-23 ở `%USERPROFILE%\develop\flutter`. Pub cache và Android SDK cũng đặt trong `%USERPROFILE%\develop\`, qua biến `PUB_CACHE` và `ANDROID_HOME`: app Claude có vùng AppData riêng, công cụ khác không thấy file agent tạo ở đó.
+- App chạy trên điện thoại Android thật, không dùng emulator (đã chốt 2026-12-23).
+- Chưa thêm Dart MCP server. Người dùng tự thêm (đã chốt 2026-12-22), xem bước 2 của giai đoạn 1.
 - Lệnh `claude` cũng không có trên PATH của shell mà agent dùng, nên chưa chạy được `claude mcp add` hay `claude mcp list` từ agent.
 - Không tự sang giai đoạn tiếp theo khi chưa được duyệt.
 
@@ -17,11 +19,11 @@ Mỗi giai đoạn chỉ xong khi đạt **mọi** điều kiện ở mục "Xon
 
 Việc cần làm:
 
-1. Người dùng tự cài Flutter bản stable 3.50 mới nhất, tối thiểu 3.50.2 (đã chốt 2026-12-22). Agent không tự cài hay nâng cấp. Sau đó agent chạy `flutter --version`, `dart --version`, `flutter doctor`.
+1. Cài Flutter bản stable 3.50 mới nhất, tối thiểu 3.50.2, rồi chạy `flutter --version`, `dart --version`, `flutter doctor -v`. Đã làm 2026-12-23: Flutter 3.50.4, agent cài theo yêu cầu của người dùng, chi tiết ở `PROGRESS.md` mục 1.1. Nâng cấp thì vẫn hỏi trước.
 2. Người dùng chạy `claude mcp add --scope project dart -- dart mcp-server` trong terminal của họ, vì shell của agent không có lệnh `claude`, rồi kiểm bằng `claude mcp list`. Agent kiểm `.mcp.json` có mục `dart`. Không kết nối được thì chép nguyên văn lỗi, không thử cách khác.
 3. Trước khi tạo project, `git status` phải sạch: giai đoạn 0 đã có commit.
 4. Đọc `flutter create --help`, rồi chạy `flutter create --template=package --project-name flutter_kit .` (chưa kiểm chứng).
-5. Chạy `flutter create --org com.example example` ở thư mục gốc (chưa kiểm chứng). Trong `example/pubspec.yaml` thêm `flutter_kit` dạng path dependency trỏ về `../`.
+5. Chạy `flutter create --org com.example --platforms android,ios example` ở thư mục gốc (chưa kiểm chứng). Mặc định Flutter tạo cả thư mục `windows/`; khi đó plugin cần symlink và Flutter yêu cầu bật Developer Mode của Windows. Sau này cần web hay desktop thì chạy `flutter create --platforms web .` trong `example/`. Trong `example/pubspec.yaml` thêm `flutter_kit` dạng path dependency trỏ về `../`.
 6. Chạy `git status` và `git diff -- CLAUDE.md docs .claude/skills`. File nào trong `CLAUDE.md`, `docs/`, `.claude/skills/` bị đổi hay bị xóa thì dừng và báo lại.
 7. Chuyển import cũ ở gốc và `example/` bằng `dart fix --apply --code=migrate_design_widgets`. Lệnh báo thiếu package thì chạy `flutter pub add material_ui cupertino_ui` rồi chạy lại.
 8. Thêm package theo bảng ở mục 10 của `docs/ARCHITECTURE.md`:
@@ -37,7 +39,7 @@ Xong khi:
 
 - `flutter --version` báo 3.50.2 trở lên và Dart 3.14.x.
 - `claude mcp list` do người dùng chạy báo server `dart` kết nối được, và `.mcp.json` có mục `dart`.
-- `cd example; flutter run` mở được app trên Android emulator.
+- `cd example; flutter run` mở được app trên điện thoại Android.
 - `flutter analyze` và `flutter test` sạch ở gốc và trong `example/`.
 - Tìm chuỗi `package:flutter/material.dart` và `package:flutter/cupertino.dart` trong `lib/`, `test/`, `example/lib/`, `example/test/` không còn kết quả.
 - `CLAUDE.md`, `docs/`, `.claude/skills/` giống hệt bước 3, trừ bảng package đã cập nhật.
@@ -52,11 +54,11 @@ Việc cần làm:
 3. Đa ngôn ngữ trong `example/lib/core/l10n/`: tiếng Việt làm template, thêm tiếng Anh.
 4. `example/lib/core/`: env, dio client, `ApiException`, `AuthInterceptor`, `TokenStorage`, router có route guard. `ProviderScope` tắt retry.
 5. Feature `auth` theo skill `add-feature`: đăng ký, đăng nhập, đăng xuất, đăng xuất mọi thiết bị, lấy `me`, splash khôi phục phiên. Contract chưa liệt kê field của `user`, nên lấy đúng field từ `nest-kit`.
-6. Android emulator gọi máy host qua địa chỉ `10.0.2.2` và cổng mà `nest-kit` đang chạy. Bản debug cần cho phép HTTP thường (chưa kiểm chứng).
+6. Điện thoại nối USB gọi `nest-kit` trên máy qua `adb reverse tcp:<cổng> tcp:<cổng>`, rồi dùng địa chỉ `http://localhost:<cổng>`. Lệnh `adb` nằm trong `%ANDROID_HOME%\platform-tools`. Bản debug cần cho phép HTTP thường (chưa kiểm chứng).
 
 Xong khi:
 
-- Với `nest-kit` chạy ở máy: đăng ký, đăng nhập, đóng rồi mở lại app vẫn còn phiên, đăng xuất. Làm tay trên Android emulator và đúng cả bốn bước.
+- Với `nest-kit` chạy ở máy: đăng ký, đăng nhập, đóng rồi mở lại app vẫn còn phiên, đăng xuất. Làm tay trên điện thoại Android và đúng cả bốn bước.
 - Test `AuthInterceptor` với `HttpClientAdapter` giả:
   - 5 request cùng nhận 401 `invalid_token` thì `/auth/refresh` được gọi đúng 1 lần, cả 5 request được gửi lại và thành công.
   - Refresh nhận `refresh_token_reused` thì token bị xóa và trạng thái là chưa đăng nhập.
@@ -84,7 +86,7 @@ Xong khi:
 
 Việc cần làm:
 
-1. Làm trước `KitPressable` và `KitSpringSheet` bằng `motor`, chạy `cd example; flutter run --profile` trên Android để xác nhận `motor` 2.0.0 chạy được với Flutter 3.50. Lỗi thì dừng và báo theo skill `debug-with-evidence`, chưa làm tiếp.
+1. Làm trước `KitPressable` và `KitSpringSheet` bằng `motor`, chạy `cd example; flutter run --profile` trên điện thoại Android để xác nhận `motor` 2.0.0 chạy được với Flutter 3.50. Profile mode không chạy trên emulator. Lỗi thì dừng và báo theo skill `debug-with-evidence`, chưa làm tiếp.
 2. Các mục còn lại của nhóm Animation trong `docs/SCOPE.md`, theo skill `add-animation`.
 3. Skeleton trong nhóm Phản hồi, dùng `KitShimmer`.
 
@@ -92,7 +94,7 @@ Xong khi:
 
 - Các mục trên đã tick trong `docs/SCOPE.md`.
 - Mỗi demo trong gallery có nút chạy lại.
-- Ở profile mode trên Android, DevTools Performance không có frame nào vượt 16 ms khi chạy từng demo.
+- Ở profile mode trên điện thoại Android, DevTools Performance không có frame nào vượt 16 ms khi chạy từng demo.
 - Bật "Remove animations" trong cài đặt Android, hoặc công tắc giảm chuyển động của gallery: mỗi animation làm đúng như dartdoc ghi, và có test cho trạng thái này.
 
 ## Giai đoạn 5. Phần còn lại của SCOPE

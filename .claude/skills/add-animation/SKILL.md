@@ -41,7 +41,7 @@ description: Thêm chuyển động hoặc widget animation trong lib/src/motion
    - Khi `MediaQuery` có `disableAnimations: true`: animation một lần ở ngay trạng thái cuối sau một `pump`; animation lặp không lên lịch frame mới.
    - Widget lặp vô hạn thì dùng `pump(duration)`, không dùng `pumpAndSettle` vì sẽ hết giờ chờ.
    - Có test widget bị gỡ khỏi cây khi đang chạy mà không ném lỗi.
-10. **Đo ở profile mode:** `cd example; flutter run --profile` trên Android emulator hoặc máy Android, mở DevTools Performance, chạy demo vài lần.
+10. **Đo ở profile mode:** `cd example; flutter run --profile` trên điện thoại Android thật (profile mode không chạy trên emulator), mở DevTools Performance, chạy demo vài lần.
 11. **Chạy kiểm tra** ở gốc và trong `example/`: `dart format --set-exit-if-changed .`, `flutter analyze`, `flutter test`. Rồi tick mục trong `docs/SCOPE.md`.
 
 ## Xong khi
