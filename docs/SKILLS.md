@@ -30,7 +30,11 @@ Kiểm bằng `npx -y skills@1.12.2 list`. Nguồn là GitHub `flutter/agent-plu
 Lưu ý chung:
 
 - Frontmatter của cả 12 skill ghi `model: models/gemini-3.1-pro-preview`, tức nội dung do AI sinh. Ví dụ code trong skill chưa được kiểm trên repo này.
-- Nhiều skill nhắc tới công cụ của Dart MCP server: `launch_app`, `get_widget_tree`, `tap`, `analyze_files`, `dart_fix`, `dart_format`, `get_runtime_errors`, `hot_reload`. Các công cụ này chỉ có khi đã thêm MCP `dart` (xem `docs/ROADMAP.md`, giai đoạn 1). Khi chưa có thì dùng lệnh CLI tương ứng: `flutter analyze`, `dart fix`, `dart format`, `flutter run`, `flutter test`.
+- Nhiều skill nhắc tới công cụ của Dart MCP server, khai báo trong `.mcp.json`. Theo bản 1.2.2, kiểm ngày 2026-12-24:
+  - Có sẵn đúng tên: `analyze_files`, `get_runtime_errors`, `hot_reload`.
+  - Đã gộp: `get_widget_tree` là lệnh con của `widget_inspector`, `tap` là lệnh con của `flutter_driver_command`.
+  - Không bật sẵn: `launch_app`, `dart_fix`, `dart_format`. Dùng `flutter run`, `dart fix`, `dart format`.
+  - Phiên nào không kết nối được server thì dùng lệnh CLI: `flutter analyze`, `flutter run`, `flutter test`.
 - Skill `dart-use-pattern-matching` kèm file `examples/json_patterns.dart`. Đó là ví dụ của skill, không phải code của repo.
 
 ## 2. Xung đột giữa skill và repo

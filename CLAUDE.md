@@ -54,7 +54,7 @@ flutter widget-preview start                  # Widget Preview, mở trên Chrom
 
 Đã chạy được: `npx -y skills@1.12.2 list` để liệt kê skill cài ngoài.
 
-Dart MCP server chưa được thêm, xem mục 1.2 trong `PROGRESS.md`. Skill nào nhắc công cụ MCP như `analyze_files`, `hot_reload` hay `get_widget_tree` thì dùng lệnh CLI tương ứng ở trên.
+Dart MCP server khai báo trong `.mcp.json`. Skill nào nhắc công cụ MCP không có trong phiên thì xem tên thay thế ở mục 1 của `docs/SKILLS.md`, hoặc dùng lệnh CLI tương ứng ở trên.
 
 ## Cấu trúc và đặt tên
 

@@ -13,6 +13,7 @@ Cập nhật 2026-12-24. File này theo dõi từng mục của `docs/ROADMAP.md
 - Giai đoạn 0: commit `15deacf`, đã push lên `origin/main`.
 - 1.1: Flutter 3.50.4 (Dart 3.14.4) đã cài và chạy được, xem E4.
 - Android Studio, Android SDK và license đã đạt trong `flutter doctor`, xem E5.
+- 1.2: Dart MCP server đã khai báo trong `.mcp.json`, khởi động và trả lời được, xem E8.
 - 1.3 đến 1.8 và 1.10 đến 1.12: project gốc và `example/` đã tạo, package đã thêm, analyzer strict đã bật, `flutter analyze` và `flutter test` sạch ở cả hai nơi (E6), build Android được (E7).
 - 1.9: `motor` 2.0.0 không import Material/Cupertino của SDK, đã đọc đủ 39/39 file ở tag `motor-v2.0.0`.
 - Các commit sau `15deacf` chưa push.
@@ -23,7 +24,7 @@ Cập nhật 2026-12-24. File này theo dõi từng mục của `docs/ROADMAP.md
 
 ### Tiếp theo
 
-- 1.2: người dùng thêm Dart MCP.
+- 1.X: mở phiên Claude Code mới trong repo, xem server `dart` có kết nối được không.
 - 1.X: cắm điện thoại rồi chạy `cd example; flutter run`.
 - Giai đoạn 2, khi giai đoạn 1 đạt đủ điều kiện và được duyệt.
 
@@ -129,6 +130,22 @@ Nâng Flutter lên bản cần NDK khác thì lỗi này có thể lặp lại. 
 & "$env:ANDROID_HOME\cmdline-tools\latest\bin\android.exe" --no-metrics "--sdk=$env:ANDROID_HOME" sdk install ndk/28.2.13676358
 ```
 
+**E8. Dart MCP server đã khai báo và trả lời được** (2026-12-24). Người dùng yêu cầu agent tạo `.mcp.json`, thay cho lệnh `claude mcp add` không có trên máy (E2, kiểm lại cùng ngày vẫn không có).
+
+Thử bằng một client MCP viết tạm ngoài repo, khởi động server không qua shell:
+
+```
+cmd /c dart mcp-server (đúng như .mcp.json)
+  initialize                -> dart and flutter tooling 1.2.2, sau 2 giây
+  tools/list                -> 14 công cụ
+  tools/call analyze_files  -> "No errors" (chạy trên repo này)
+dart mcp-server (gọi thẳng) -> ENOENT
+```
+
+Gọi thẳng lỗi vì trên Windows `dart` là file `dart.bat`, nên `.mcp.json` gọi qua `cmd /c`.
+
+Chưa kiểm chứng: server hiện trong một phiên Claude Code thật. Phiên đang chạy mở trước khi có file nên không có server này.
+
 ## Chi tiết
 
 ### Giai đoạn 1. Khởi tạo
@@ -136,7 +153,7 @@ Nâng Flutter lên bản cần NDK khác thì lỗi này có thể lặp lại. 
 | Mục | Việc | Trạng thái | Lý do và bằng chứng |
 |---|---|---|---|
 | 1.1 | Cài Flutter 3.50.x, tối thiểu 3.50.2 | DONE | Flutter 3.50.4, Dart 3.14.4: E4. |
-| 1.2 | Thêm Dart MCP server | BLOCKED | Người dùng chạy `claude mcp add` trong terminal của họ, vì shell của agent không có lệnh `claude` (E2). `.mcp.json` chưa có. |
+| 1.2 | Thêm Dart MCP server | DONE | `.mcp.json` có mục `dart`, server trả lời được: E8. Việc kiểm trong phiên mới tính ở 1.X. |
 | 1.3 | `git status` sạch trước khi tạo project | DONE | Sạch ở commit `616d4f3`: E6. |
 | 1.4 | `flutter create --template=package --project-name flutter_kit .` | DONE | Exit 0: E6. README, CHANGELOG và LICENSE còn là bản mẫu; license do người dùng chọn. |
 | 1.5 | `flutter create --org com.example --platforms android,ios example`, thêm path dependency | DONE | Exit 0; `example/pubspec.yaml` có `flutter_kit` với `path: ../`: E6. |
@@ -147,7 +164,7 @@ Nâng Flutter lên bản cần NDK khác thì lỗi này có thể lặp lại. 
 | 1.10 | `analysis_options.yaml` với 3 cờ strict | DONE | Đặt ở gốc và `example/`, `flutter analyze` sạch: E6. |
 | 1.11 | Android `minSdk` tối thiểu 24 | DONE | Mặc định của Flutter 3.50.4 đã là 24, nên không sửa file; đọc từ APK: E7. |
 | 1.12 | `dart run skills@ get` | DONE | Không package nào kèm skill, nên không có gì để chọn: E6. |
-| 1.X | Điều kiện "Xong khi" của giai đoạn 1 | TODO | Còn hai điều kiện, đều chờ người dùng: Dart MCP (1.2) và `flutter run` trên điện thoại Android. Các điều kiện khác đã đạt: E4, E6. |
+| 1.X | Điều kiện "Xong khi" của giai đoạn 1 | TODO | Còn hai điều kiện, đều chờ người dùng: phiên mới báo server `dart` kết nối được, và `flutter run` trên điện thoại Android. Các điều kiện khác đã đạt: E4, E6. |
 
 **Bằng chứng cho 1.9** (2026-12-22):
 

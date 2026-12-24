@@ -2,15 +2,14 @@
 
 ## Trạng thái
 
-Cập nhật 2026-12-23.
+Cập nhật 2026-12-24.
 
 - **Giai đoạn 0 (chuẩn bị cho agent): xong, đã duyệt 2026-12-22.** Đã cài 12 skill ngoài, viết 4 skill riêng, `CLAUDE.md` và `docs/`.
 - Git: giai đoạn 0 đã commit trên nhánh `main`; remote `origin` trỏ tới `https://github.com/QH27/flutter-kit.git`.
 - Tiến độ từng mục: `PROGRESS.md` ở gốc repo.
 - Flutter 3.50.4 (Dart 3.14.4) đã cài ngày 2026-12-23 ở `%USERPROFILE%\develop\flutter`. Pub cache và Android SDK cũng đặt trong `%USERPROFILE%\develop\`, qua biến `PUB_CACHE` và `ANDROID_HOME`: app Claude có vùng AppData riêng, công cụ khác không thấy file agent tạo ở đó.
 - App chạy trên điện thoại Android thật, không dùng emulator (đã chốt 2026-12-23).
-- Chưa thêm Dart MCP server. Người dùng tự thêm (đã chốt 2026-12-22), xem bước 2 của giai đoạn 1.
-- Lệnh `claude` cũng không có trên PATH của shell mà agent dùng, nên chưa chạy được `claude mcp add` hay `claude mcp list` từ agent.
+- Dart MCP server khai báo trong `.mcp.json`. Người dùng yêu cầu agent tạo file này ngày 2026-12-24, thay cho việc tự chạy `claude mcp add`, vì máy không có lệnh `claude`.
 - Không tự sang giai đoạn tiếp theo khi chưa được duyệt.
 
 Mỗi giai đoạn chỉ xong khi đạt **mọi** điều kiện ở mục "Xong khi" và đạt điều kiện "xong" chung trong `CLAUDE.md`.
@@ -20,7 +19,7 @@ Mỗi giai đoạn chỉ xong khi đạt **mọi** điều kiện ở mục "Xon
 Việc cần làm:
 
 1. Cài Flutter bản stable 3.50 mới nhất, tối thiểu 3.50.2, rồi chạy `flutter --version`, `dart --version`, `flutter doctor -v`. Đã làm 2026-12-23: Flutter 3.50.4, agent cài theo yêu cầu của người dùng, chi tiết ở `PROGRESS.md` mục 1.1. Nâng cấp thì vẫn hỏi trước.
-2. Người dùng chạy `claude mcp add --scope project dart -- dart mcp-server` trong terminal của họ, vì shell của agent không có lệnh `claude`, rồi kiểm bằng `claude mcp list`. Agent kiểm `.mcp.json` có mục `dart`. Không kết nối được thì chép nguyên văn lỗi, không thử cách khác.
+2. Thêm Dart MCP server vào `.mcp.json` ở gốc repo, gọi qua `cmd /c dart mcp-server`. Đã làm 2026-12-24, chi tiết ở `PROGRESS.md` mục E8. Trên Windows `dart` là file `.bat`, nên gọi thẳng `dart` không qua shell thì lỗi `ENOENT`. Mở repo trên macOS thì đổi thành lệnh `dart` với tham số `mcp-server`. Kiểm bằng danh sách MCP server của một phiên Claude Code mới mở trong repo.
 3. Trước khi tạo project, `git status` phải sạch: giai đoạn 0 đã có commit.
 4. Đọc `flutter create --help`, rồi chạy `flutter create --template=package --project-name flutter_kit .` (chưa kiểm chứng).
 5. Chạy `flutter create --org com.example --platforms android,ios example` ở thư mục gốc (chưa kiểm chứng). Mặc định Flutter tạo cả thư mục `windows/`; khi đó plugin cần symlink và Flutter yêu cầu bật Developer Mode của Windows. Sau này cần web hay desktop thì chạy `flutter create --platforms web .` trong `example/`. Trong `example/pubspec.yaml` thêm `flutter_kit` dạng path dependency trỏ về `../`.
@@ -38,7 +37,7 @@ Việc cần làm:
 Xong khi:
 
 - `flutter --version` báo 3.50.2 trở lên và Dart 3.14.x.
-- `claude mcp list` do người dùng chạy báo server `dart` kết nối được, và `.mcp.json` có mục `dart`.
+- `.mcp.json` có mục `dart`, và một phiên Claude Code mới mở trong repo báo server `dart` kết nối được.
 - `cd example; flutter run` mở được app trên điện thoại Android.
 - `flutter analyze` và `flutter test` sạch ở gốc và trong `example/`.
 - Tìm chuỗi `package:flutter/material.dart` và `package:flutter/cupertino.dart` trong `lib/`, `test/`, `example/lib/`, `example/test/` không còn kết quả.
