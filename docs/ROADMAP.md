@@ -8,7 +8,7 @@ Cập nhật 2026-12-24.
 - Git: giai đoạn 0 đã commit trên nhánh `main`; remote `origin` trỏ tới `https://github.com/QH27/flutter-kit.git`.
 - Tiến độ từng mục: `PROGRESS.md` ở gốc repo.
 - Flutter 3.50.4 (Dart 3.14.4) đã cài ngày 2026-12-23 ở `%USERPROFILE%\develop\flutter`. Pub cache và Android SDK cũng đặt trong `%USERPROFILE%\develop\`, qua biến `PUB_CACHE` và `ANDROID_HOME`: app Claude có vùng AppData riêng, công cụ khác không thấy file agent tạo ở đó.
-- App chạy trên điện thoại Android thật, không dùng emulator (đã chốt 2026-12-23).
+- App chạy thử trên máy ảo `flutter_kit_medium` (người dùng yêu cầu ngày 2026-12-24, thay cho quyết định không dùng emulator ngày 2026-12-23) hoặc điện thoại Android thật. Đo animation ở profile mode chỉ làm được trên điện thoại thật.
 - Dart MCP server khai báo trong `.mcp.json`. Người dùng yêu cầu agent tạo file này ngày 2026-12-24, thay cho việc tự chạy `claude mcp add`, vì máy không có lệnh `claude`.
 - Không tự sang giai đoạn tiếp theo khi chưa được duyệt.
 

@@ -16,11 +16,12 @@ Cập nhật 2026-12-24. File này theo dõi từng mục của `docs/ROADMAP.md
 - 1.2: Dart MCP server đã khai báo trong `.mcp.json`, khởi động và trả lời được, xem E8.
 - 1.3 đến 1.8 và 1.10 đến 1.12: project gốc và `example/` đã tạo, package đã thêm, analyzer strict đã bật, `flutter analyze` và `flutter test` sạch ở cả hai nơi (E6), build Android được (E7).
 - 1.9: `motor` 2.0.0 không import Material/Cupertino của SDK, đã đọc đủ 39/39 file ở tag `motor-v2.0.0`.
-- Các commit sau `15deacf` chưa push.
+- `flutter run` đã chạy trên máy ảo Android, theo yêu cầu của người dùng, xem E9.
+- Đã push tới `989c3b2` ngày 2026-12-24.
 
 ### Đang làm
 
-- Nối điện thoại Android, cần cho `flutter run` (1.X): người dùng bật USB debugging và cắm cáp. Sau đó agent kiểm bằng `flutter devices`.
+- Nối điện thoại Android thật (1.X): người dùng bật USB debugging và cắm cáp. Sau đó agent kiểm bằng `flutter devices`. Trong lúc chờ, chạy thử trên máy ảo.
 
 ### Tiếp theo
 
@@ -146,6 +147,22 @@ Gọi thẳng lỗi vì trên Windows `dart` là file `dart.bat`, nên `.mcp.jso
 
 Chưa kiểm chứng: server hiện trong một phiên Claude Code thật. Phiên đang chạy mở trước khi có file nên không có server này.
 
+**E9. App chạy được trên máy ảo Android** (2026-12-24). Người dùng yêu cầu chạy thử trên máy ảo trước.
+
+- Máy ảo `flutter_kit_medium`: mẫu Medium Phone, 1080×2400, 4 nhân, 2 GB RAM, Android 16 (API 36) bản không có Google Play. Emulator và bản Android đều thuộc license `android-sdk-license`.
+- Tăng tốc dùng được ngay, không cần bật tính năng `HypervisorPlatform` của Windows: `emulator -accel-check` báo `WHPX(10.0.26300) is installed and usable.`
+- `cd example; flutter run -d emulator-5554 --no-resident`: exit 0, app mở, log của app không có lỗi. Bấm nút 3 lần, số đếm từ 0 lên 3.
+- Widget test mẫu chạy trên máy ảo bằng `flutter run -t test/widget_test.dart`: hỏng khi vừa mở app, qua 2/2 lần khi chạy lại trong cửa sổ đã mở, cùng một APK.
+  - Lỗi: `Invisible SemanticsNodes should not be added to the tree`, với gốc là `Rect.fromLTRB(0.0, 0.0, 0.0, 0.0)`.
+  - Nguyên nhân: test vẽ khung đầu tiên trước khi Android gửi kích thước cửa sổ. App không lỗi, và `flutter test` trên máy tính vẫn qua (E6).
+  - Test trên thiết bị sẽ viết bằng `integration_test`, theo cấu trúc ở `docs/ARCHITECTURE.md`. Cách đó có gặp lỗi này không: chưa kiểm chứng.
+
+Mở lại máy ảo:
+
+```powershell
+& "$env:ANDROID_HOME\emulator\emulator.exe" -avd flutter_kit_medium -no-metrics
+```
+
 ## Chi tiết
 
 ### Giai đoạn 1. Khởi tạo
@@ -164,7 +181,7 @@ Chưa kiểm chứng: server hiện trong một phiên Claude Code thật. Phiê
 | 1.10 | `analysis_options.yaml` với 3 cờ strict | DONE | Đặt ở gốc và `example/`, `flutter analyze` sạch: E6. |
 | 1.11 | Android `minSdk` tối thiểu 24 | DONE | Mặc định của Flutter 3.50.4 đã là 24, nên không sửa file; đọc từ APK: E7. |
 | 1.12 | `dart run skills@ get` | DONE | Không package nào kèm skill, nên không có gì để chọn: E6. |
-| 1.X | Điều kiện "Xong khi" của giai đoạn 1 | TODO | Còn hai điều kiện, đều chờ người dùng: phiên mới báo server `dart` kết nối được, và `flutter run` trên điện thoại Android. Các điều kiện khác đã đạt: E4, E6. |
+| 1.X | Điều kiện "Xong khi" của giai đoạn 1 | TODO | Còn hai điều kiện, đều chờ người dùng: phiên mới báo server `dart` kết nối được, và `flutter run` trên điện thoại Android (đã chạy được trên máy ảo: E9). Các điều kiện khác đã đạt: E4, E6. |
 
 **Bằng chứng cho 1.9** (2026-12-22):
 

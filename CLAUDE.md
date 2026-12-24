@@ -37,7 +37,7 @@ Skill riêng trong `.claude/skills/`: `add-widget`, `add-animation`, `add-featur
 
 ## Lệnh thường dùng
 
-Các lệnh từ `flutter pub get` tới `build_runner` đã chạy được ngày 2026-12-24. Bốn lệnh cuối (chưa kiểm chứng): ba lệnh cần điện thoại Android và lệnh Widget Preview.
+Các lệnh từ `flutter pub get` tới `flutter run` đã chạy được ngày 2026-12-24. Ba lệnh cuối (chưa kiểm chứng). Máy ảo Android tên `flutter_kit_medium`, cách mở ở `PROGRESS.md` mục E9.
 
 ```
 flutter pub get                               # ở gốc, lặp lại trong example/
@@ -46,9 +46,9 @@ flutter analyze
 flutter test                                  # test của lib/
 cd example; flutter test                      # test của example/
 cd example; dart run build_runner build       # sinh code freezed và json_serializable
-cd example; flutter run                       # chạy gallery trên điện thoại Android
-cd example; flutter run --profile             # đo animation
-cd example; flutter test integration_test     # cần điện thoại Android đang cắm USB
+cd example; flutter run                       # chạy gallery trên điện thoại hoặc máy ảo Android
+cd example; flutter run --profile             # đo animation, chỉ trên điện thoại thật
+cd example; flutter test integration_test     # cần điện thoại hoặc máy ảo Android đang mở
 flutter widget-preview start                  # Widget Preview, mở trên Chrome
 ```
 
