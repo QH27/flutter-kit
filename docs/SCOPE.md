@@ -100,7 +100,7 @@ Ghi chú "cần package ngoài stack" nghĩa là phải chọn package, kiểm t
 | [ ] | Sinh trắc học | `example/lib/features/biometric/` | ghép lại | Cần package ngoài stack. |
 | [ ] | Cache offline | `example/lib/core/cache/` | ghép lại | Cần package ngoài stack. Không dùng offline persistence của Riverpod vì còn experimental. |
 | [ ] | Xin quyền | `example/lib/core/permissions/` | ghép lại | Cần package ngoài stack. |
-| [ ] | Đa ngôn ngữ | `example/lib/core/l10n/` | có sẵn | gen-l10n, tiếng Việt và tiếng Anh. |
+| [x] | Đa ngôn ngữ | `example/lib/core/l10n/` | có sẵn | gen-l10n, tiếng Việt và tiếng Anh. |
 
 ## Helper
 
@@ -110,7 +110,7 @@ Ghi chú "cần package ngoài stack" nghĩa là phải chọn package, kiểm t
 | [ ] | `DateTime`: ngày, tuần, tháng | `lib/src/utils/date_time_x.dart` | tự viết | Đầu và cuối ngày, tuần (bắt đầu thứ Hai), tháng; so cùng ngày. |
 | [ ] | `DateTime`: thời gian tương đối | `lib/src/utils/date_time_x.dart` | tự viết | "3 phút trước"; tiếng Việt và tiếng Anh theo `Locale` truyền vào. |
 | [ ] | `String`: bỏ dấu tiếng Việt | `lib/src/utils/string_x.dart` | tự viết | Dùng cho tìm kiếm không dấu, gồm cả `đ` và `Đ`. |
-| [ ] | `BuildContext`: lối tắt | `lib/src/utils/context_x.dart` | tự viết | Kích thước màn hình, cờ giảm chuyển động. Token theme đọc qua `lib/src/theme/theme_context.dart`. |
+| [ ] | `BuildContext`: lối tắt | `lib/src/utils/context_x.dart` | tự viết | Kích thước màn hình. Token theme và cờ giảm chuyển động đọc qua `lib/src/theme/theme_context.dart`. |
 
 ## Ngoài phạm vi
 

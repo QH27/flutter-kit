@@ -17,17 +17,23 @@ Cập nhật 2026-12-24. File này theo dõi từng mục của `docs/ROADMAP.md
 - 1.3 đến 1.8 và 1.10 đến 1.12: project gốc và `example/` đã tạo, package đã thêm, analyzer strict đã bật, `flutter analyze` và `flutter test` sạch ở cả hai nơi (E6), build Android được (E7).
 - 1.9: `motor` 2.0.0 không import Material/Cupertino của SDK, đã đọc đủ 39/39 file ở tag `motor-v2.0.0`.
 - `flutter run` đã chạy trên máy ảo Android, theo yêu cầu của người dùng, xem E9.
-- Đã push tới `989c3b2` ngày 2026-12-24.
+- Đã push tới `ea8906b` ngày 2026-12-24.
+- Phiên Claude Code mới kết nối được server `dart`, xem E10.
+- 2.1 đến 2.3: theme và token, khung gallery, đa ngôn ngữ. Test sạch (E11), đã xem trên máy ảo (E12).
 
 ### Đang làm
 
-- Nối điện thoại Android thật (1.X): người dùng bật USB debugging và cắm cáp. Sau đó agent kiểm bằng `flutter devices`. Trong lúc chờ, chạy thử trên máy ảo.
+- Nối điện thoại Android thật (1.X): người dùng bật USB debugging và cắm cáp. Sau đó agent kiểm bằng `flutter devices`.
+- Giai đoạn 2. Người dùng đồng ý bắt đầu khi điều kiện điện thoại của giai đoạn 1 còn mở (2026-12-24): họ chọn chạy thử trên máy ảo trước, rồi mở phiên làm bước 1 đến 3.
 
 ### Tiếp theo
 
-- 1.X: mở phiên Claude Code mới trong repo, xem server `dart` có kết nối được không.
 - 1.X: cắm điện thoại rồi chạy `cd example; flutter run`.
-- Giai đoạn 2, khi giai đoạn 1 đạt đủ điều kiện và được duyệt.
+- 2.4 đến 2.6: `example/lib/core/`, feature `auth`, nối `nest-kit`.
+
+### Chờ người dùng quyết
+
+- **Thanh điều hướng 3 nút của Android.** Màu thanh này chốt lúc app khởi động. Đổi nền khi app đang chạy thì thanh vẫn giữ màu cũ; mở app khi máy đã ở nền tối thì đúng (E12).
 
 ### Lỗi đang điều tra
 
@@ -145,7 +151,7 @@ dart mcp-server (gọi thẳng) -> ENOENT
 
 Gọi thẳng lỗi vì trên Windows `dart` là file `dart.bat`, nên `.mcp.json` gọi qua `cmd /c`.
 
-Chưa kiểm chứng: server hiện trong một phiên Claude Code thật. Phiên đang chạy mở trước khi có file nên không có server này.
+Lúc đó chưa kiểm được server trong một phiên Claude Code thật, vì phiên đang chạy mở trước khi có file. Đã kiểm sau đó, xem E10.
 
 **E9. App chạy được trên máy ảo Android** (2026-12-24). Người dùng yêu cầu chạy thử trên máy ảo trước.
 
@@ -162,6 +168,44 @@ Mở lại máy ảo:
 ```powershell
 & "$env:ANDROID_HOME\emulator\emulator.exe" -avd flutter_kit_medium -no-metrics
 ```
+
+**E10. Phiên Claude Code mới kết nối được server `dart`** (2026-12-24). Phiên này mở sau khi có `.mcp.json`. Công cụ của server hiện ra và gọi được:
+
+```
+analyze_files (cả repo)    -> No errors
+read_package_uris (motor)  -> đọc được motor.dart và pubspec.yaml của bản 2.0.0
+dtd connect                -> nối được vào app đang chạy trên máy ảo
+hot_reload, hot_restart    -> succeeded
+get_runtime_errors         -> No runtime errors found.
+```
+
+**E11. Theme, gallery và đa ngôn ngữ qua đủ bộ kiểm** (2026-12-24), chạy trên code cuối:
+
+```
+dart format --set-exit-if-changed . (gốc)      -> 0 changed
+dart format --set-exit-if-changed . (example/) -> 0 changed
+flutter analyze (gốc và example/)              -> No issues found!
+flutter test (gốc)                             -> 38 test, All tests passed!
+flutter test (example/)                        -> 15 test, All tests passed!
+```
+
+- Token: mọi getter ném `StateError` khi `ThemeData` thiếu extension; getter thời lượng trả `Duration.zero` và getter spring trả `Motion.instant` khi bật giảm chuyển động.
+- Giảm chuyển động của iOS: theo mã nguồn Flutter 3.50.4, "Reduce Motion" chỉ bật `MediaQueryData.reduceMotion`, không bật `disableAnimations`. Người dùng chọn theo cả hai cờ (2026-12-24), nên có `context.reduceMotion` gộp chúng lại; token và công tắc gallery đều đọc cờ này. Trước khi sửa, cả ba test dùng cờ iOS đều đỏ.
+- Gallery: có test cho từng công tắc, cho việc theo cài đặt máy khi chưa bấm gì, cho lựa chọn giữ nguyên khi sang trang khác và trong bottom sheet. Bỏ từng cài đặt khỏi `example/lib/app.dart` thì test của cài đặt đó đỏ.
+- Đa ngôn ngữ: test máy đặt tiếng Việt, tiếng Anh và tiếng Pháp. Ngôn ngữ app không có thì dùng tiếng Anh, vì gen-l10n xếp `en` trước `vi`.
+- Lỗi test bắt được: hàng chọn cỡ chữ tràn 29 px ở màn hình 320 × 568 với chữ 2.0, vì `Row` cho `SegmentedButton` bề rộng vô hạn. Đã bọc `Flexible`.
+- Không file nào trong `lib/`, `test/`, `example/lib/`, `example/test/` import `package:flutter/material.dart` hay `package:flutter/cupertino.dart`. Không thêm package nào.
+
+**E12. Gallery chạy trên máy ảo `flutter_kit_medium`** (2026-12-24), `cd example; flutter run -d emulator-5554`. Xem bằng ảnh chụp màn hình, log của app không có lỗi.
+
+- Bấm công tắc nền tối và ba mức cỡ chữ: cả app đổi ngay, sang trang khác vẫn giữ.
+- Giảm chuyển động, xem ở trang `KitTheme` với animation làm chậm 10 lần. Tắt: ba chấm tròn chạy lệch nhau theo 150, 300 và 500 ms. Bật: nhãn về 0 ms, chấm tới đích ngay khung hình đầu.
+- Chưa bấm công tắc nào: app theo cài đặt máy. Đã thử nền tối, cỡ chữ 1.5 và `transition_animation_scale` bằng 0, đặt qua `adb`. Lúc máy tắt animation, công tắc giảm chuyển động hiện đang bật; bấm tắt thì thời lượng về lại 150, 300 và 500 ms.
+- Tiếng Anh theo ngôn ngữ của máy; tiếng Việt khi đặt riêng cho app bằng `adb shell cmd locale set-app-locales`.
+- Màn hình rộng 320 dp với chữ 2.0: không tràn, nhãn dài nhất hiện đủ.
+- Công tắc giảm chuyển động của gallery chỉ tác động tới animation dùng token. Animation của chính Flutter, như chuyển trang và gợn sóng khi bấm, đọc thẳng cài đặt máy.
+- `KitPreview`: `flutter widget-preview start --web-server` với một file preview tạm hiện đúng cặp sáng và tối, cả bản chữ 2.0. Lệnh này tự thêm `.widget_preview/` vào `.gitignore` ở gốc. Chạy không có `--web-server` (mở Chrome): chưa kiểm chứng.
+- Đã trả cài đặt máy ảo về như cũ.
 
 ## Chi tiết
 
@@ -181,7 +225,7 @@ Mở lại máy ảo:
 | 1.10 | `analysis_options.yaml` với 3 cờ strict | DONE | Đặt ở gốc và `example/`, `flutter analyze` sạch: E6. |
 | 1.11 | Android `minSdk` tối thiểu 24 | DONE | Mặc định của Flutter 3.50.4 đã là 24, nên không sửa file; đọc từ APK: E7. |
 | 1.12 | `dart run skills@ get` | DONE | Không package nào kèm skill, nên không có gì để chọn: E6. |
-| 1.X | Điều kiện "Xong khi" của giai đoạn 1 | TODO | Còn hai điều kiện, đều chờ người dùng: phiên mới báo server `dart` kết nối được, và `flutter run` trên điện thoại Android (đã chạy được trên máy ảo: E9). Các điều kiện khác đã đạt: E4, E6. |
+| 1.X | Điều kiện "Xong khi" của giai đoạn 1 | TODO | Còn một điều kiện, chờ người dùng cắm máy: `flutter run` trên điện thoại Android (đã chạy được trên máy ảo: E9). Các điều kiện khác đã đạt: E4, E6, E10. |
 
 **Bằng chứng cho 1.9** (2026-12-22):
 
@@ -192,11 +236,22 @@ Mở lại máy ảo:
 - Giới hạn: ba file `src/motion.dart`, `src/controllers/track_controller.dart` và `src/simulations/step_playback.dart` bị cắt phần cuối khi đọc. Phần đầu file, nơi Dart bắt buộc đặt mọi import và export, vẫn đọc nguyên văn.
 - Mục này không chứng minh `motor` chạy đúng trên Flutter 3.50. Phần đó vẫn là việc đầu tiên của giai đoạn 4.
 
-### Giai đoạn 2 đến 5
+### Giai đoạn 2. Nền
+
+| Mục | Việc | Trạng thái | Lý do và bằng chứng |
+|---|---|---|---|
+| 2.1 | Theme và token trong `lib/src/theme/` | DONE | E11, E12. Màu gốc `0xFF1565C0` do agent chọn, đổi ở một chỗ trong `kit_theme.dart`. iOS: chưa kiểm chứng; cờ "Reduce Motion" mới thử bằng test giả lập. |
+| 2.2 | Khung gallery trong `example/lib/gallery/` | DONE | E11, E12. Có thêm trang `KitTheme` để xem token và thử công tắc. iOS: chưa kiểm chứng. |
+| 2.3 | Đa ngôn ngữ trong `example/lib/core/l10n/` | DONE | E11, E12. iOS: chưa kiểm chứng, và `Info.plist` chưa khai báo `CFBundleLocalizations`. |
+| 2.4 | `example/lib/core/`: env, dio, token, router; `ProviderScope` tắt retry | TODO | `ProviderScope` tắt retry đã có trong `example/lib/main.dart`. Khi thêm router: đổi `MaterialApp` trong `app.dart` sang `MaterialApp.router` và thay `Navigator.push` trong `gallery_page.dart`. |
+| 2.5 | Feature `auth` | TODO | Cần 2.4 và field của `user` lấy từ `nest-kit`. |
+| 2.6 | Nối `nest-kit` qua `adb reverse` | TODO | Cần điện thoại thật và `nest-kit` chạy ở máy; `nest-kit` nằm ngoài thư mục này. |
+| 2.X | Điều kiện "Xong khi" của giai đoạn 2 | TODO | Đã đạt hai điều kiện: test token theme, và gallery chuyển được sáng/tối, cỡ chữ, giảm chuyển động. Các điều kiện còn lại thuộc 2.4 đến 2.6. |
+
+### Giai đoạn 3 đến 5
 
 | Mục | Trạng thái | Lý do và bằng chứng |
 |---|---|---|
-| Giai đoạn 2. Nền | TODO | Cần giai đoạn 1 xong và được duyệt. Điều kiện xong còn cần `nest-kit` chạy ở máy; `nest-kit` nằm ngoài thư mục này. |
 | Giai đoạn 3. Form và list | TODO | Cần giai đoạn 2. |
 | Giai đoạn 4. Animation | TODO | Cần giai đoạn 3. Việc đầu tiên là chạy thử `motor` ở profile mode trên điện thoại Android thật. |
 | Giai đoạn 5. Phần còn lại | BLOCKED | Chỉ làm khi có app thật cần; người dùng quyết mục nào. |
@@ -205,5 +260,5 @@ Mở lại máy ảo:
 
 | Lệnh | Trạng thái | Lý do và bằng chứng |
 |---|---|---|
-| `flutter analyze` | Đạt ở giai đoạn 1 | Chạy lại sau bản build Android ngày 2026-12-24, sạch ở gốc và `example/`: E6. Chạy lại ở cuối mỗi giai đoạn. |
-| `flutter test` | Đạt ở giai đoạn 1 | Như trên. Mới chỉ có test mẫu: E6. |
+| `flutter analyze` | Đạt sau mục 2.3 | Sạch ở gốc và `example/` ngày 2026-12-24: E11. Chạy lại ở cuối mỗi giai đoạn. |
+| `flutter test` | Đạt sau mục 2.3 | 38 test ở gốc, 15 test ở `example/`: E11. Test mẫu của `flutter create` đã được thay hết. |

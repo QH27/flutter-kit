@@ -1,0 +1,43 @@
+{
+  "@@locale": "vi",
+  "appTitle": "Flutter Kit",
+  "@appTitle": {
+    "description": "Tên app, hiện ở danh sách app gần đây và ở đầu trang gallery."
+  },
+  "galleryDarkTheme": "Nền tối",
+  "@galleryDarkTheme": {
+    "description": "Công tắc nền sáng/tối của gallery."
+  },
+  "galleryReduceMotion": "Giảm chuyển động",
+  "@galleryReduceMotion": {
+    "description": "Công tắc giảm chuyển động của gallery."
+  },
+  "galleryTextScale": "Cỡ chữ",
+  "@galleryTextScale": {
+    "description": "Nhãn cho trình đọc màn hình, đứng trước các mức cỡ chữ 1.0, 1.5, 2.0."
+  },
+  "themeColors": "Màu",
+  "@themeColors": {
+    "description": "Tiêu đề phần màu ở trang KitTheme."
+  },
+  "themeTypography": "Kiểu chữ",
+  "@themeTypography": {
+    "description": "Tiêu đề phần kiểu chữ ở trang KitTheme."
+  },
+  "themeSpacing": "Khoảng cách",
+  "@themeSpacing": {
+    "description": "Tiêu đề phần khoảng cách ở trang KitTheme."
+  },
+  "themeRadii": "Bo góc",
+  "@themeRadii": {
+    "description": "Tiêu đề phần bo góc ở trang KitTheme."
+  },
+  "themeDurations": "Thời lượng",
+  "@themeDurations": {
+    "description": "Tiêu đề phần thời lượng animation ở trang KitTheme."
+  },
+  "themePlay": "Chạy",
+  "@themePlay": {
+    "description": "Nút chạy thử các thời lượng animation ở trang KitTheme."
+  }
+}

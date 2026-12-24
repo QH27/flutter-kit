@@ -1,0 +1,13 @@
+{
+  "@@locale": "en",
+  "appTitle": "Flutter Kit",
+  "galleryDarkTheme": "Dark theme",
+  "galleryReduceMotion": "Reduce motion",
+  "galleryTextScale": "Text size",
+  "themeColors": "Colors",
+  "themeTypography": "Typography",
+  "themeSpacing": "Spacing",
+  "themeRadii": "Corner radius",
+  "themeDurations": "Durations",
+  "themePlay": "Play"
+}

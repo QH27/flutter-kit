@@ -84,7 +84,7 @@ example/test/                    test của example/, cùng cấu trúc với ex
 - Không import `package:flutter/material.dart` hay `package:flutter/cupertino.dart`. Dùng `package:material_ui/material_ui.dart` và `package:cupertino_ui/cupertino_ui.dart`.
 - Trước khi thêm package: kiểm tra ngày phát hành gần nhất, hỗ trợ Flutter 3.50 và `material_ui`. Không thêm package còn import `package:flutter/material.dart`. Ghi kết quả vào bảng package trong `docs/ARCHITECTURE.md`.
 - Màu, chữ, khoảng cách và thời lượng lấy từ theme, không viết số cứng trong widget.
-- Animation kiểm tra cài đặt giảm chuyển động của máy (`MediaQuery.disableAnimationsOf`).
+- Animation kiểm tra cài đặt giảm chuyển động của máy (`context.reduceMotion`).
 - Widget trong `lib/` có `const` constructor khi có thể và có dartdoc ngắn.
 - `lib/` không import Riverpod, `dio`, `go_router`, `freezed` hay plugin native. Widget trong `lib/` nhận chuỗi hiển thị qua tham số.
 - Feature không import feature khác. Widget không gọi repository trực tiếp.

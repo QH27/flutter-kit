@@ -58,6 +58,8 @@ example/
     gallery/
       gallery_page.dart            danh sách mọi trang xem thử
       gallery_scaffold.dart        khung chung: sáng/tối, cỡ chữ, giảm chuyển động
+      gallery_settings.dart        provider giữ ba lựa chọn đó, app.dart áp lên cả app
+      theme/kit_theme_page.dart    trang xem token của KitTheme
       <nhóm>/kit_<tên>_page.dart   một trang cho mỗi widget, đủ trạng thái
     core/
       env/env.dart                 đọc và kiểm biến --dart-define
@@ -121,7 +123,8 @@ example/lib/core/router               ──► features/<f>/presentation, featu
 - Mọi màu, chữ, khoảng cách, bo góc, thời lượng, spring và breakpoint lấy từ theme. Không viết số hay màu cứng trong widget.
 - Token là các `ThemeExtension` trong `lib/src/theme/kit_tokens.dart`, gắn vào `ThemeData` bởi `KitTheme.light()` và `KitTheme.dark()`.
 - Widget đọc token qua getter trong `lib/src/theme/theme_context.dart`, ví dụ `context.spacing.md`. Getter ném `StateError` có thông báo rõ nếu `ThemeData` thiếu extension, không trả giá trị mặc định.
-- Getter thời lượng và spring tự trả `Duration.zero` và `Motion.instant` của `motor` khi `MediaQuery.disableAnimationsOf(context)` là `true`. Nhờ vậy mọi animation dùng token đều tôn trọng cài đặt giảm chuyển động.
+- Getter thời lượng và spring tự trả `Duration.zero` và `Motion.instant` của `motor` khi `context.reduceMotion` là `true`. Nhờ vậy mọi animation dùng token đều tôn trọng cài đặt giảm chuyển động.
+- `context.reduceMotion` gộp hai cờ của Flutter: `MediaQuery.disableAnimationsOf` cho "Remove animations" của Android và `MediaQuery.reduceMotionOf` cho "Reduce Motion" của iOS. Code trong repo đọc `context.reduceMotion`, không đọc riêng từng cờ.
 
 ## 7. Feature trong `example/`
 
@@ -240,3 +243,6 @@ Ghi chú:
 | Shimmer và hiệu ứng lặp dùng `AnimationController.repeat()`. | Bảng công cụ animation chưa có loại lặp liên tục. | 2026-12-22 |
 | Giữ `motor` 2.0.0, khóa `^2.0.0`. Đầu giai đoạn 4 thử `KitPressable` và `KitSpringSheet` ở profile mode trên Android trước khi làm tiếp. | Bằng chứng duy nhất về Flutter 3.50 là phân tích tĩnh của pub.dev; chưa ai chạy thật. | 2026-12-22 |
 | Chưa thêm Lottie. | Chưa có file từ designer. | 2026-12-22 |
+| Công tắc của gallery ghi đè `MediaQuery` ở phía trên `MaterialApp`, lựa chọn nằm trong provider. | Dialog và bottom sheet mở ở Navigator gốc cũng đổi theo. Chưa bấm công tắc nào thì app theo cài đặt máy. | 2026-12-24 |
+| `example/` không khai báo `intl`. | Chỉ file do gen-l10n sinh ra import nó, và `material_ui` đã kéo theo. Code viết tay cần `intl` thì khai báo và kiểm như mọi package. | 2026-12-24 |
+| Cờ giảm chuyển động là `context.reduceMotion`, gộp cờ của Android và của iOS. | "Reduce Motion" của iOS không bật `MediaQuery.disableAnimationsOf`, nên đọc một cờ thì bỏ sót iPhone. | 2026-12-24 |

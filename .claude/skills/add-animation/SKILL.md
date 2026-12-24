@@ -28,9 +28,9 @@ description: Thêm chuyển động hoặc widget animation trong lib/src/motion
    - `vsync` lấy từ `SingleTickerProviderStateMixin` hoặc `TickerProviderStateMixin`.
    - Field controller khai báo `late final` và gán trong `initState`.
 6. **Xử lý giảm chuyển động:**
-   - Getter thời lượng và spring đã trả `Duration.zero` và `Motion.instant` khi `MediaQuery.disableAnimationsOf(context)` là `true`.
+   - Getter thời lượng và spring đã trả `Duration.zero` và `Motion.instant` khi `context.reduceMotion` là `true`.
    - Animation một lần thì nhảy thẳng tới trạng thái cuối.
-   - Animation lặp (shimmer) phải dừng controller và hiện trạng thái tĩnh. Đọc `MediaQuery.disableAnimationsOf(context)` trong `didChangeDependencies` để bắt cả lúc người dùng đổi cài đặt.
+   - Animation lặp (shimmer) phải dừng controller và hiện trạng thái tĩnh. Đọc `context.reduceMotion` trong `didChangeDependencies` để bắt cả lúc người dùng đổi cài đặt.
    - Ghi hành vi giảm chuyển động trong dartdoc của widget.
 7. **Preview** ở `lib/src/motion/kit_<tên>_preview.dart`, theo skill `flutter-add-widget-preview`.
 8. **Demo** ở `example/lib/gallery/motion/kit_<tên>_page.dart`, thêm vào `example/lib/gallery/gallery_page.dart`:
