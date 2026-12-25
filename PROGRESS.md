@@ -260,8 +260,8 @@ flutter test (example/)                        -> 15 test, All tests passed!
 
 | Lệnh | Trạng thái | Lý do và bằng chứng |
 |---|---|---|
-| `flutter analyze` | Đạt sau M0 (2026-12-25) | Sạch ở gốc và `example/` trên VM Linux Flutter 3.50.4 / Dart 3.14.4: E13. |
-| `flutter test` | Đạt sau M0 (2026-12-25) | 38 test ở gốc, 15 test ở `example/` (53/53 pass): E13. |
+| `flutter analyze` | Đạt sau M1 (2026-12-25) | Sạch ở gốc và `example/` trên VM Linux Flutter 3.50.4 / Dart 3.14.4: E14. |
+| `flutter test` | Đạt sau M1 (2026-12-25) | 57 test ở gốc (+19 test M1), 15 test ở `example/` (72/72 pass): E14. |
 
 **E13. Milestone M0 trên VM Linux** (2026-12-25, nhánh `feat/milestones`):
 
@@ -272,3 +272,12 @@ flutter test (example/)                        -> 15 test, All tests passed!
 - Guardrails (`package:flutter/material.dart`, `cupertino.dart`, `dart:io` trong `lib/`, `// ignore:`): sạch.
 - `flutter test` (gốc): 38/38 passed; `(cd example && flutter test)`: 15/15 passed.
 - Chưa kiểm chứng trên VM: chạy trên điện thoại Android thật (1.X), profile mode và iOS.
+
+**E14. Milestone M1 (`lib/src/utils/`) qua đủ cổng kiểm** (2026-12-25, nhánh `feat/milestones`):
+
+- Đã thêm `num_x.dart`, `date_time_x.dart`, `string_x.dart`, `context_x.dart`, export tại `lib/flutter_kit.dart`, kèm 4 file test (19 test case) trong `test/src/utils/`.
+- `dart format --set-exit-if-changed .` (gốc & `example/`): 0 file đổi.
+- `flutter analyze` (gốc & `example/`): No issues found!
+- Guardrails (`package:flutter/material.dart`, `cupertino.dart`, `dart:io` trong `lib/`, `// ignore:`, không import nội bộ trong `lib/src/utils/`): sạch.
+- `flutter test` (gốc): 57/57 passed; `(cd example && flutter test)`: 15/15 passed (tổng 72/72 pass).
+- Đã tick 5/5 mục Helper trong `docs/SCOPE.md` và M1 trong `docs/MILESTONES.md`. Tiếp theo: **M2** (`model_tier: flash`).
