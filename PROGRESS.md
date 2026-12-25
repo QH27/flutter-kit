@@ -260,5 +260,15 @@ flutter test (example/)                        -> 15 test, All tests passed!
 
 | Lệnh | Trạng thái | Lý do và bằng chứng |
 |---|---|---|
-| `flutter analyze` | Đạt sau mục 2.3 | Sạch ở gốc và `example/` ngày 2026-12-24: E11. Chạy lại ở cuối mỗi giai đoạn. |
-| `flutter test` | Đạt sau mục 2.3 | 38 test ở gốc, 15 test ở `example/`: E11. Test mẫu của `flutter create` đã được thay hết. |
+| `flutter analyze` | Đạt sau M0 (2026-12-25) | Sạch ở gốc và `example/` trên VM Linux Flutter 3.50.4 / Dart 3.14.4: E13. |
+| `flutter test` | Đạt sau M0 (2026-12-25) | 38 test ở gốc, 15 test ở `example/` (53/53 pass): E13. |
+
+**E13. Milestone M0 trên VM Linux** (2026-12-25, nhánh `feat/milestones`):
+
+- Nâng Flutter trên VM từ `3.50.0` lên `3.50.4` (Dart `3.14.4`, revision `fd84ba6db8`).
+- `flutter pub get` (gốc & `example/`): exit 0 (`material_ui 1.14.0`, `cupertino_ui 1.1.8`, `motor 2.0.0`).
+- `dart format --set-exit-if-changed .` (gốc & `example/`): 0 file đổi.
+- `flutter analyze` (gốc & `example/`): No issues found!
+- Guardrails (`package:flutter/material.dart`, `cupertino.dart`, `dart:io` trong `lib/`, `// ignore:`): sạch.
+- `flutter test` (gốc): 38/38 passed; `(cd example && flutter test)`: 15/15 passed.
+- Chưa kiểm chứng trên VM: chạy trên điện thoại Android thật (1.X), profile mode và iOS.

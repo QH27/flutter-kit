@@ -12,7 +12,7 @@ Theo `.agents/rules/model-effort-routing.md`, mỗi phiên tự động chọn �
 
 | Xong | ID | Nội dung chính | Số mục SCOPE | `model_tier` | Effort |
 |---|---|---|---:|---|---|
-| [ ] | **M0** | Chuẩn hóa Flutter VM (`>=3.50.2`, Dart `>=3.14.2`), `pub get`, xác nhận baseline 53/53 test xanh | 0 (nền) | `flash` | Thấp–TB |
+| [x] | **M0** | Chuẩn hóa Flutter VM (`>=3.50.2`, Dart `>=3.14.2`), `pub get`, xác nhận baseline 53/53 test xanh | 0 (nền) | `flash` | Thấp–TB |
 | [ ] | **M1** | Helper thuần (`lib/src/utils/`): `num_x`, `date_time_x`, `string_x`, `context_x` | 5 | `flash` | Trung bình |
 | [ ] | **M2** | UI Phản hồi & Button cốt lõi: `KitButton`, `KitBottomSheet`, `KitDialog`, `KitSnackbar`, `KitEmptyState`, `KitErrorState`, `KitOfflineBanner` | 7 | `flash` | Trung bình |
 | [ ] | **M3** | Input cơ bản & Form chuẩn: `KitTextField`, `KitTextArea`, `KitPasswordField`, `KitSearchField`, `KitQuantityStepper`, `KitRating` | 6 | `flash` | Trung bình |
