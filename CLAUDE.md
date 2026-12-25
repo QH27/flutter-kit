@@ -27,13 +27,14 @@ App `example/` vừa là gallery xem thử từng widget, vừa là app mẫu ch
 | File | Đọc khi |
 |---|---|
 | `PROGRESS.md` | Đầu mỗi phiên, cùng `git diff`: mục nào DONE, BLOCKED, đang làm |
+| `docs/MILESTONES.md` | Trước mỗi milestone tự động hoặc thủ công: thứ tự M0–M9, cổng test và model tier |
 | `docs/ROADMAP.md` | Trước khi làm một giai đoạn: việc cần làm và điều kiện xong |
 | `docs/SCOPE.md` | Trước khi làm một mục; tick sau khi xong |
 | `docs/ARCHITECTURE.md` | Trước khi tạo file hay thêm package: thư mục, chiều phụ thuộc, theme, API client, animation, bảng quyết định |
 | `docs/API_CONTRACT.md` | Trước khi viết model, repository, interceptor. Không sửa ở repo này; muốn đổi thì sửa ở `nest-kit` |
 | `docs/SKILLS.md` | Trước khi dùng skill cài ngoài: skill nào khuyên trái với repo và repo theo bên nào |
 
-Skill riêng trong `.claude/skills/`: `add-widget`, `add-animation`, `add-feature`, `debug-with-evidence`.
+Skill riêng trong `.claude/skills/`: `add-widget`, `add-animation`, `add-feature`, `debug-with-evidence`. File `.agents/skills.json` trỏ Antigravity vào `.claude/skills/` để dùng chung không trùng lặp.
 
 ## Lệnh thường dùng
 
@@ -100,6 +101,7 @@ example/test/                    test của example/, cùng cấu trúc với ex
 - Sửa ít nhất có thể. Không refactor, đổi tên hay format lại phần không liên quan. Thấy lỗi khác thì báo, không tự sửa.
 - Chưa có bằng chứng thì chưa sửa bug. Dùng skill `debug-with-evidence`.
 - Không chắc về API của thư viện thì đọc tài liệu đúng phiên bản đang cài, không viết theo trí nhớ.
+- Đánh giá độ phức tạp của task để chọn model tier (`flash_lite`/`flash`/`pro`) và effort phù hợp theo `.agents/rules/model-effort-routing.md`.
 
 ## Thế nào là xong một việc
 

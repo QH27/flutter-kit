@@ -31,3 +31,6 @@ migrate_working_dir/
 /coverage/
 # Widget Preview related
 .widget_preview/
+
+# Graphify generated knowledge graph
+graphify-out/
