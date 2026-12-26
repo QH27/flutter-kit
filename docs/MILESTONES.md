@@ -15,7 +15,7 @@ Theo `.agents/rules/model-effort-routing.md`, mỗi phiên tự động chọn �
 | [x] | **M0** | Chuẩn hóa Flutter VM (`>=3.50.2`, Dart `>=3.14.2`), `pub get`, xác nhận baseline 53/53 test xanh | 0 (nền) | `flash` | Thấp–TB |
 | [x] | **M1** | Helper thuần (`lib/src/utils/`): `num_x`, `date_time_x`, `string_x`, `context_x` | 5 | `flash` | Trung bình |
 | [x] | **M2** | UI Phản hồi & Button cốt lõi: `KitButton`, `KitBottomSheet`, `KitDialog`, `KitSnackbar`, `KitEmptyState`, `KitErrorState`, `KitOfflineBanner` | 7 | `flash` | Trung bình |
-| [ ] | **M3** | Input cơ bản & Form chuẩn: `KitTextField`, `KitTextArea`, `KitPasswordField`, `KitSearchField`, `KitQuantityStepper`, `KitRating` | 6 | `flash` | Trung bình |
+| [x] | **M3** | Input cơ bản & Form chuẩn: `KitTextField`, `KitTextArea`, `KitPasswordField`, `KitSearchField`, `KitQuantityStepper`, `KitRating` | 6 | `flash` | Trung bình |
 | [ ] | **M4** | Input nghiệp vụ VN & Picker: `KitMoneyField`, `KitPhoneField`, `KitOtpField`, `KitSelectSheet`, `KitDateField` | 5 | `pro` | Cao |
 | [ ] | **M5** | Hiển thị & Điều hướng UI: `KitCard`, `KitAvatar`, `KitBadge`, `KitChip`, `KitCarousel`, `KitExpandableText`, `KitTimeline`, `KitChart`, `KitBottomNav`, `KitOnboarding` | 10 | `flash` (`pro` subagent cho `KitChart`/`KitExpandableText`) | Trung bình → Cao cục bộ |
 | [ ] | **M6** | Nhóm List & Paging mẫu: `KitRefresh`, `KitPagedList`, `KitSwipeAction`, `KitReorderableList`, `KitStickyHeader`, `KitCollapsingHeader` + `CursorPage` & demo paging trong `example/` | 7 | `pro` | Cao |

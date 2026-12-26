@@ -14,18 +14,18 @@ Ghi chú "cần package ngoài stack" nghĩa là phải chọn package, kiểm t
 
 | Xong | Mục | File dự kiến | Nguồn | Ghi chú |
 |---|---|---|---|---|
-| [ ] | Text field | `lib/src/widgets/input/kit_text_field.dart` | có sẵn | Bọc `TextField`; nhãn, helper, lỗi theo theme. |
-| [ ] | Textarea có đếm chữ | `lib/src/widgets/input/kit_text_area.dart` | có sẵn | `TextField` nhiều dòng với `maxLength`. |
-| [ ] | Password | `lib/src/widgets/input/kit_password_field.dart` | ghép lại | `TextField` và nút ẩn/hiện. |
+| [x] | Text field | `lib/src/widgets/input/kit_text_field.dart` | có sẵn | Bọc `TextField`; nhãn, helper, lỗi theo theme. |
+| [x] | Textarea có đếm chữ | `lib/src/widgets/input/kit_text_area.dart` | có sẵn | `TextField` nhiều dòng với `maxLength`. |
+| [x] | Password | `lib/src/widgets/input/kit_password_field.dart` | ghép lại | `TextField` và nút ẩn/hiện. |
 | [ ] | Tiền VND | `lib/src/widgets/input/kit_money_field.dart` | tự viết | `TextInputFormatter` chia nghìn. Giá trị ra là số nguyên đồng, khớp `amount` trong contract. |
 | [ ] | Số điện thoại VN | `lib/src/widgets/input/kit_phone_field.dart` | tự viết | Formatter và kiểm đầu số Việt Nam. |
 | [ ] | OTP | `lib/src/widgets/input/kit_otp_field.dart` | tự viết | Chỉ phần nhập: n ô, dán cả mã, autofill. API OTP chưa chốt trong contract. |
-| [ ] | Search | `lib/src/widgets/input/kit_search_field.dart` | có sẵn | `SearchBar` của `material_ui`. |
+| [x] | Search | `lib/src/widgets/input/kit_search_field.dart` | có sẵn | `SearchBar` của `material_ui`. |
 | [ ] | Select dạng bottom sheet | `lib/src/widgets/input/kit_select_sheet.dart` | ghép lại | `showModalBottomSheet` và danh sách; chọn một và chọn nhiều. |
 | [ ] | Chọn ngày và khoảng ngày | `lib/src/widgets/input/kit_date_field.dart` | có sẵn | `showDatePicker` và `showDateRangePicker`. |
 | [ ] | Chọn và crop ảnh | `example/lib/features/image_picker/` | ghép lại | Cần package ngoài stack và plugin native, nên đặt ở `example/`. |
-| [ ] | Tăng giảm số lượng | `lib/src/widgets/input/kit_quantity_stepper.dart` | ghép lại | Nút giảm, số, nút tăng; có giới hạn nhỏ nhất và lớn nhất. |
-| [ ] | Rating | `lib/src/widgets/input/kit_rating.dart` | ghép lại | Hàng icon sao, chạm để chọn, có chế độ chỉ xem. |
+| [x] | Tăng giảm số lượng | `lib/src/widgets/input/kit_quantity_stepper.dart` | ghép lại | Nút giảm, số, nút tăng; có giới hạn nhỏ nhất và lớn nhất. |
+| [x] | Rating | `lib/src/widgets/input/kit_rating.dart` | ghép lại | Hàng icon sao, chạm để chọn, có chế độ chỉ xem. |
 
 ## Hiển thị
 

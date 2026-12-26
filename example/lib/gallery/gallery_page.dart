@@ -9,6 +9,12 @@ import 'feedback/kit_error_state_page.dart';
 import 'feedback/kit_offline_banner_page.dart';
 import 'feedback/kit_snackbar_page.dart';
 import 'gallery_scaffold.dart';
+import 'input/kit_password_field_page.dart';
+import 'input/kit_quantity_stepper_page.dart';
+import 'input/kit_rating_page.dart';
+import 'input/kit_search_field_page.dart';
+import 'input/kit_text_area_page.dart';
+import 'input/kit_text_field_page.dart';
 import 'theme/kit_theme_page.dart';
 
 /// Danh sách mọi trang xem thử.
@@ -24,6 +30,12 @@ class GalleryPage extends StatelessWidget {
     (title: 'KitEmptyState', page: KitEmptyStatePage()),
     (title: 'KitErrorState', page: KitErrorStatePage()),
     (title: 'KitOfflineBanner', page: KitOfflineBannerPage()),
+    (title: 'KitTextField', page: KitTextFieldPage()),
+    (title: 'KitTextArea', page: KitTextAreaPage()),
+    (title: 'KitPasswordField', page: KitPasswordFieldPage()),
+    (title: 'KitSearchField', page: KitSearchFieldPage()),
+    (title: 'KitQuantityStepper', page: KitQuantityStepperPage()),
+    (title: 'KitRating', page: KitRatingPage()),
   ];
 
   @override
