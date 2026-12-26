@@ -22,7 +22,7 @@ void main() {
     expect(find.byType(GalleryPage), findsOneWidget);
   });
 
-  testWidgets('mọi trang M2–M4 mở được không tràn ở 320 × 568 với chữ 2.0', (
+  testWidgets('mọi trang M2–M5 mở được không tràn ở 320 × 568 với chữ 2.0', (
     tester,
   ) async {
     tester.view
@@ -53,6 +53,16 @@ void main() {
       'KitOtpField',
       'KitSelectSheet',
       'KitDateField',
+      'KitCard',
+      'KitAvatar',
+      'KitBadge',
+      'KitChip',
+      'KitCarousel',
+      'KitExpandableText',
+      'KitTimeline',
+      'KitChart',
+      'KitBottomNav',
+      'KitOnboarding',
     ];
 
     await pumpApp(tester);

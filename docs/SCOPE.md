@@ -32,15 +32,15 @@ Ghi chú "cần package ngoài stack" nghĩa là phải chọn package, kiểm t
 | Xong | Mục | File dự kiến | Nguồn | Ghi chú |
 |---|---|---|---|---|
 | [x] | Button loading | `lib/src/widgets/display/kit_button.dart` | ghép lại | Giữ nguyên kích thước khi loading, chặn bấm lúc đang tải. |
-| [ ] | Card | `lib/src/widgets/display/kit_card.dart` | có sẵn | `Card` với khoảng cách và bo góc từ token. |
-| [ ] | Avatar | `lib/src/widgets/display/kit_avatar.dart` | ghép lại | Ảnh, hoặc chữ viết tắt khi không có ảnh. |
-| [ ] | Badge | `lib/src/widgets/display/kit_badge.dart` | có sẵn | `Badge`. |
-| [ ] | Chip | `lib/src/widgets/display/kit_chip.dart` | có sẵn | Các loại chip của `material_ui`. |
-| [ ] | Carousel | `lib/src/widgets/display/kit_carousel.dart` | có sẵn | `CarouselView`. |
+| [x] | Card | `lib/src/widgets/display/kit_card.dart` | có sẵn | `Card` với khoảng cách và bo góc từ token. |
+| [x] | Avatar | `lib/src/widgets/display/kit_avatar.dart` | ghép lại | Ảnh, hoặc chữ viết tắt khi không có ảnh. |
+| [x] | Badge | `lib/src/widgets/display/kit_badge.dart` | có sẵn | `Badge`. |
+| [x] | Chip | `lib/src/widgets/display/kit_chip.dart` | có sẵn | Các loại chip của `material_ui`. |
+| [x] | Carousel | `lib/src/widgets/display/kit_carousel.dart` | có sẵn | `CarouselView`. |
 | [ ] | Ảnh có cache | `lib/src/widgets/display/kit_cached_image.dart` | ghép lại | Cần package ngoài stack cho cache đĩa. Package dùng plugin native thì widget chuyển sang `example/`. |
-| [ ] | Expandable text | `lib/src/widgets/display/kit_expandable_text.dart` | tự viết | Đo số dòng bằng `TextPainter`; nút xem thêm và thu gọn. |
-| [ ] | Timeline | `lib/src/widgets/display/kit_timeline.dart` | tự viết | Mốc, đường nối, nội dung từng mốc. |
-| [ ] | Chart | `lib/src/widgets/display/kit_chart.dart` | tự viết | Line và bar bằng `CustomPainter`. Cần loại chart khác thì hỏi trước khi thêm package. |
+| [x] | Expandable text | `lib/src/widgets/display/kit_expandable_text.dart` | tự viết | Đo số dòng bằng `TextPainter`; nút xem thêm và thu gọn. |
+| [x] | Timeline | `lib/src/widgets/display/kit_timeline.dart` | tự viết | Mốc, đường nối, nội dung từng mốc. |
+| [x] | Chart | `lib/src/widgets/display/kit_chart.dart` | tự viết | Line và bar bằng `CustomPainter`. Cần loại chart khác thì hỏi trước khi thêm package. |
 
 ## List
 
@@ -69,9 +69,9 @@ Ghi chú "cần package ngoài stack" nghĩa là phải chọn package, kiểm t
 
 | Xong | Mục | File dự kiến | Nguồn | Ghi chú |
 |---|---|---|---|---|
-| [ ] | Bottom nav | `lib/src/widgets/navigation/kit_bottom_nav.dart` | có sẵn | `NavigationBar`; `example/` nối với `StatefulShellRoute`. |
+| [x] | Bottom nav | `lib/src/widgets/navigation/kit_bottom_nav.dart` | có sẵn | `NavigationBar`; `example/` nối với `StatefulShellRoute`. |
 | [ ] | Nested nav | `example/lib/core/router/app_router.dart` | ghép lại | `StatefulShellRoute.indexedStack`, giữ state từng tab. |
-| [ ] | Onboarding | `lib/src/widgets/navigation/kit_onboarding.dart` | ghép lại | `PageView`, chấm chỉ trang, nút bỏ qua và tiếp. |
+| [x] | Onboarding | `lib/src/widgets/navigation/kit_onboarding.dart` | ghép lại | `PageView`, chấm chỉ trang, nút bỏ qua và tiếp. |
 | [ ] | Splash | `example/lib/features/auth/presentation/splash_screen.dart` | ghép lại | Hiện trong lúc khôi phục phiên đăng nhập. Splash native của Android cấu hình trong `example/android/`. |
 
 ## Animation

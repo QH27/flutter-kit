@@ -1,7 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/l10n/app_localizations.dart';
+import 'display/kit_avatar_page.dart';
+import 'display/kit_badge_page.dart';
 import 'display/kit_button_page.dart';
+import 'display/kit_card_page.dart';
+import 'display/kit_carousel_page.dart';
+import 'display/kit_chart_page.dart';
+import 'display/kit_chip_page.dart';
+import 'display/kit_expandable_text_page.dart';
+import 'display/kit_timeline_page.dart';
 import 'feedback/kit_bottom_sheet_page.dart';
 import 'feedback/kit_dialog_page.dart';
 import 'feedback/kit_empty_state_page.dart';
@@ -20,6 +28,8 @@ import 'input/kit_search_field_page.dart';
 import 'input/kit_select_sheet_page.dart';
 import 'input/kit_text_area_page.dart';
 import 'input/kit_text_field_page.dart';
+import 'navigation/kit_bottom_nav_page.dart';
+import 'navigation/kit_onboarding_page.dart';
 import 'theme/kit_theme_page.dart';
 
 /// Danh sách mọi trang xem thử.
@@ -46,6 +56,16 @@ class GalleryPage extends StatelessWidget {
     (title: 'KitOtpField', page: KitOtpFieldPage()),
     (title: 'KitSelectSheet', page: KitSelectSheetPage()),
     (title: 'KitDateField', page: KitDateFieldPage()),
+    (title: 'KitCard', page: KitCardPage()),
+    (title: 'KitAvatar', page: KitAvatarPage()),
+    (title: 'KitBadge', page: KitBadgePage()),
+    (title: 'KitChip', page: KitChipPage()),
+    (title: 'KitCarousel', page: KitCarouselPage()),
+    (title: 'KitExpandableText', page: KitExpandableTextPage()),
+    (title: 'KitTimeline', page: KitTimelinePage()),
+    (title: 'KitChart', page: KitChartPage()),
+    (title: 'KitBottomNav', page: KitBottomNavPage()),
+    (title: 'KitOnboarding', page: KitOnboardingPage()),
   ];
 
   @override

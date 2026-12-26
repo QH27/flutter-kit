@@ -260,8 +260,8 @@ flutter test (example/)                        -> 15 test, All tests passed!
 
 | Lệnh | Trạng thái | Lý do và bằng chứng |
 |---|---|---|
-| `flutter analyze` | Đạt sau M4 (2026-12-26) | Sạch ở gốc và `example/` trên VM Linux Flutter 3.50.4 / Dart 3.14.4: E17. |
-| `flutter test` | Đạt sau M4 (2026-12-26) | 210 test ở gốc (+52 test M4), 16 test ở `example/` (226/226 pass): E17. |
+| `flutter analyze` | Đạt sau M5 (2026-12-26) | Sạch ở gốc và `example/` trên VM Linux Flutter 3.50.4 / Dart 3.14.4: E18. |
+| `flutter test` | Đạt sau M5 (2026-12-26) | 302 test ở gốc (+92 test M5), 16 test ở `example/` (318/318 pass): E18. |
 
 **E13. Milestone M0 trên VM Linux** (2026-12-25, nhánh `feat/milestones`):
 
@@ -313,3 +313,14 @@ flutter test (example/)                        -> 15 test, All tests passed!
 - Guardrails (`package:flutter/material.dart`, `cupertino.dart`, `dart:io` trong `lib/`, `// ignore:` ở file viết tay, không export `*_preview.dart`, không có `dynamic`/`!`/`Colors.`/`print(` trong code M4): sạch.
 - `flutter test` (gốc): 210/210 passed; `(cd example && flutter test)`: 16/16 passed (tổng 226/226 pass).
 - Tiếp theo: **M5** (10 widget Hiển thị & Điều hướng UI — `flash` chủ trì, `pro` subagent cho `KitChart`/`KitExpandableText`). Chưa kiểm chứng trên VM: điện thoại Android thật (1.X), profile mode, SMS OTP autofill / dán từ IME bàn phím native, và iOS.
+
+**E18. Milestone M5 (Hiển thị & Điều hướng UI) qua đủ cổng kiểm** (2026-12-26, nhánh `feat/milestones`):
+
+- Định tuyến model theo độ phức tạp (3 nhánh song song): 2 subagent `flash` làm nhóm hiển thị chuẩn (`KitCard`, `KitAvatar`, `KitBadge`, `KitChip`, `KitCarousel`) và nhóm điều hướng/timeline (`KitTimeline`, `KitBottomNav`, `KitOnboarding`); 1 subagent `pro` làm nhóm đo dòng & vẽ tuỳ biến (`KitExpandableText` với `TextPainter` + `TextScaler`, `KitChart` Line/Bar với `CustomPainter` + `KitChartScale`).
+- Đã thêm 10 widget (40 file mới: 10 widget, 10 `*_preview.dart` dùng `KitPreview`, 10 trang gallery đăng ký trong `gallery_page.dart`, 10 file test với +92 test ở gốc; mở rộng smoke test `gallery_page_test.dart` kiểm đủ 28 trang M2–M5 ở `320×568` + chữ `2.0x`).
+- 3 lỗi test bắt được ở lần chạy đầu và đã sửa tại nguyên nhân gốc: (1) `KitChip.input` giữ `onDeleted` khi `enabled: false` để `InputChip.isEnabled` hiển thị biểu tượng xoá dạng vô hiệu và khoá `onTap` đúng chuẩn Material 3; (2) `kit_chart_test.dart` thêm `pumpAndSettle()` sau khi đổi `KitTheme.dark()` để `AnimatedTheme` chạy xong trước khi kiểm `shouldRepaint`; (3) `kit_expandable_text_test.dart` bọc `SingleChildScrollView` trong kịch bản `320×568` + chữ `2.0x` để đoạn văn mở rộng cuộn hợp lệ.
+- `dart format --set-exit-if-changed .` (gốc & `example/`): 0 file đổi.
+- `flutter analyze` (gốc & `example/`): No issues found!
+- Guardrails (`package:flutter/material.dart`, `cupertino.dart`, `dart:io` trong `lib/`, `// ignore:` ở file viết tay, không export `*_preview.dart`, không có `dynamic`/`!`/`Colors.`/`print(` hay rò rỉ controller trong preview M5): sạch.
+- `flutter test` (gốc): 302/302 passed; `(cd example && flutter test)`: 16/16 passed (tổng 318/318 pass).
+- Tiếp theo: **M6** (Nhóm List & Paging mẫu — `model_tier: pro`). Chưa kiểm chứng trên VM: điện thoại Android thật (1.X), profile mode và iOS.
