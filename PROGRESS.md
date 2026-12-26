@@ -260,8 +260,8 @@ flutter test (example/)                        -> 15 test, All tests passed!
 
 | Lệnh | Trạng thái | Lý do và bằng chứng |
 |---|---|---|
-| `flutter analyze` | Đạt sau M1 (2026-12-25) | Sạch ở gốc và `example/` trên VM Linux Flutter 3.50.4 / Dart 3.14.4: E14. |
-| `flutter test` | Đạt sau M1 (2026-12-25) | 57 test ở gốc (+19 test M1), 15 test ở `example/` (72/72 pass): E14. |
+| `flutter analyze` | Đạt sau M2 (2026-12-26) | Sạch ở gốc và `example/` trên VM Linux Flutter 3.50.4 / Dart 3.14.4: E15. |
+| `flutter test` | Đạt sau M2 (2026-12-26) | 107 test ở gốc (+50 test M2), 16 test ở `example/` (123/123 pass): E15. |
 
 **E13. Milestone M0 trên VM Linux** (2026-12-25, nhánh `feat/milestones`):
 
@@ -280,4 +280,15 @@ flutter test (example/)                        -> 15 test, All tests passed!
 - `flutter analyze` (gốc & `example/`): No issues found!
 - Guardrails (`package:flutter/material.dart`, `cupertino.dart`, `dart:io` trong `lib/`, `// ignore:`, không import nội bộ trong `lib/src/utils/`): sạch.
 - `flutter test` (gốc): 57/57 passed; `(cd example && flutter test)`: 15/15 passed (tổng 72/72 pass).
-- Đã tick 5/5 mục Helper trong `docs/SCOPE.md` và M1 trong `docs/MILESTONES.md`. Tiếp theo: **M2** (`model_tier: flash`).
+- Đã tick 5/5 mục Helper trong `docs/SCOPE.md` và M1 trong `docs/MILESTONES.md`.
+
+**E15. Milestone M2 (UI Phản hồi & `KitButton`) qua đủ cổng kiểm** (2026-12-26, nhánh `feat/milestones`):
+
+- Đã sửa lỗi fetch nhánh đơn trong prompt lịch tự động (`+refs/heads/feat/milestones:refs/remotes/origin/feat/milestones`) sau khi phát hiện phiên sáng không đồng bộ được `origin/feat/milestones`.
+- Đã thêm 7 widget (`KitButton`, `KitBottomSheet`, `KitDialog`, `KitSnackbar`, `KitEmptyState`, `KitErrorState`, `KitOfflineBanner`), 7 file `*_preview.dart` dùng `KitPreview`, 7 trang gallery đăng ký trong `gallery_page.dart`, và 7 file widget test (+50 test ở gốc, +1 smoke test mở đủ 7 trang ở `320×568` + chữ `2.0x` trong `example/`).
+- 2 lỗi thực tế test bắt được và đã sửa ở nguyên nhân gốc: (1) `KitOfflineBanner` bỏ bọc `AnimatedSize` khi `context.durations.fast == Duration.zero` để tránh `RenderAnimatedSize` tự gọi `markNeedsLayout` trong `performLayout`; (2) `KitBottomSheet` đưa cả tiêu đề vào `SingleChildScrollView` để tiêu đề dài ở chữ `2.0x` trên `320×568` không tràn 144 px.
+- `dart format --set-exit-if-changed .` (gốc & `example/`): 0 file đổi.
+- `flutter analyze` (gốc & `example/`): No issues found!
+- Guardrails (`package:flutter/material.dart`, `cupertino.dart`, `dart:io` trong `lib/`, `// ignore:` ở file viết tay, không export `*_preview.dart`): sạch.
+- `flutter test` (gốc): 107/107 passed; `(cd example && flutter test)`: 16/16 passed (tổng 123/123 pass).
+- Chưa kiểm chứng trên VM: điện thoại Android thật, profile mode và iOS. Tiếp theo: **M3** (`model_tier: flash`).

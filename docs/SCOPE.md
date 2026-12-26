@@ -31,7 +31,7 @@ Ghi chú "cần package ngoài stack" nghĩa là phải chọn package, kiểm t
 
 | Xong | Mục | File dự kiến | Nguồn | Ghi chú |
 |---|---|---|---|---|
-| [ ] | Button loading | `lib/src/widgets/display/kit_button.dart` | ghép lại | Giữ nguyên kích thước khi loading, chặn bấm lúc đang tải. |
+| [x] | Button loading | `lib/src/widgets/display/kit_button.dart` | ghép lại | Giữ nguyên kích thước khi loading, chặn bấm lúc đang tải. |
 | [ ] | Card | `lib/src/widgets/display/kit_card.dart` | có sẵn | `Card` với khoảng cách và bo góc từ token. |
 | [ ] | Avatar | `lib/src/widgets/display/kit_avatar.dart` | ghép lại | Ảnh, hoặc chữ viết tắt khi không có ảnh. |
 | [ ] | Badge | `lib/src/widgets/display/kit_badge.dart` | có sẵn | `Badge`. |
@@ -57,13 +57,13 @@ Ghi chú "cần package ngoài stack" nghĩa là phải chọn package, kiểm t
 
 | Xong | Mục | File dự kiến | Nguồn | Ghi chú |
 |---|---|---|---|---|
-| [ ] | Snackbar | `lib/src/widgets/feedback/kit_snackbar.dart` | có sẵn | `SnackBar` với kiểu thành công, lỗi, thông tin. |
-| [ ] | Dialog | `lib/src/widgets/feedback/kit_dialog.dart` | có sẵn | `AlertDialog` cho xác nhận và thông báo. |
-| [ ] | Bottom sheet | `lib/src/widgets/feedback/kit_bottom_sheet.dart` | có sẵn | `showModalBottomSheet`, có thanh kéo, không bị bàn phím che. |
+| [x] | Snackbar | `lib/src/widgets/feedback/kit_snackbar.dart` | có sẵn | `SnackBar` với kiểu thành công, lỗi, thông tin. |
+| [x] | Dialog | `lib/src/widgets/feedback/kit_dialog.dart` | có sẵn | `AlertDialog` cho xác nhận và thông báo. |
+| [x] | Bottom sheet | `lib/src/widgets/feedback/kit_bottom_sheet.dart` | có sẵn | `showModalBottomSheet`, có thanh kéo, không bị bàn phím che. |
 | [ ] | Skeleton | `lib/src/widgets/feedback/kit_skeleton.dart` | ghép lại | Khối giữ chỗ và `KitShimmer`. |
-| [ ] | Trạng thái rỗng | `lib/src/widgets/feedback/kit_empty_state.dart` | ghép lại | Icon, tiêu đề, mô tả, nút hành động. |
-| [ ] | Trạng thái lỗi | `lib/src/widgets/feedback/kit_error_state.dart` | ghép lại | Thông báo và nút thử lại do người dùng bấm. |
-| [ ] | Banner mất mạng | `lib/src/widgets/feedback/kit_offline_banner.dart` | ghép lại | Widget nhận cờ mất mạng. Phát hiện mất mạng nằm ở `example/lib/core/connectivity/` và cần package ngoài stack. |
+| [x] | Trạng thái rỗng | `lib/src/widgets/feedback/kit_empty_state.dart` | ghép lại | Icon, tiêu đề, mô tả, nút hành động. |
+| [x] | Trạng thái lỗi | `lib/src/widgets/feedback/kit_error_state.dart` | ghép lại | Thông báo và nút thử lại do người dùng bấm. |
+| [x] | Banner mất mạng | `lib/src/widgets/feedback/kit_offline_banner.dart` | ghép lại | Widget nhận cờ mất mạng. Phát hiện mất mạng nằm ở `example/lib/core/connectivity/` và cần package ngoài stack. |
 
 ## Điều hướng
 
