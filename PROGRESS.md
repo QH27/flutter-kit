@@ -260,8 +260,8 @@ flutter test (example/)                        -> 15 test, All tests passed!
 
 | Lệnh | Trạng thái | Lý do và bằng chứng |
 |---|---|---|
-| `flutter analyze` | Đạt sau M3 (2026-12-26) | Sạch ở gốc và `example/` trên VM Linux Flutter 3.50.4 / Dart 3.14.4: E16. |
-| `flutter test` | Đạt sau M3 (2026-12-26) | 158 test ở gốc (+51 test M3), 16 test ở `example/` (174/174 pass): E16. |
+| `flutter analyze` | Đạt sau M4 (2026-12-26) | Sạch ở gốc và `example/` trên VM Linux Flutter 3.50.4 / Dart 3.14.4: E17. |
+| `flutter test` | Đạt sau M4 (2026-12-26) | 210 test ở gốc (+52 test M4), 16 test ở `example/` (226/226 pass): E17. |
 
 **E13. Milestone M0 trên VM Linux** (2026-12-25, nhánh `feat/milestones`):
 
@@ -302,3 +302,14 @@ flutter test (example/)                        -> 15 test, All tests passed!
 - Guardrails (`package:flutter/material.dart`, `cupertino.dart`, `dart:io` trong `lib/`, `// ignore:` ở file viết tay, không export `*_preview.dart`): sạch.
 - `flutter test` (gốc): 158/158 passed; `(cd example && flutter test)`: 16/16 passed (tổng 174/174 pass).
 - Tiếp theo: **M4** (Input nghiệp vụ VN & Picker, `model_tier: pro`). Hiện không có lịch tự động nào đang bật (`list_triggers` trống). Chưa kiểm chứng trên VM: điện thoại Android thật, profile mode và iOS.
+
+**E17. Milestone M4 (Input nghiệp vụ VN & Bộ chọn) qua đủ cổng kiểm** (2026-12-26, nhánh `feat/milestones`):
+
+- Định tuyến model theo độ phức tạp: subagent `pro` làm nhóm nghiệp vụ VN phức tạp (`KitMoneyField`, `KitPhoneField`, `KitOtpField`), subagent `flash` làm nhóm picker (`KitSelectSheet`, `KitDateField`).
+- Đã thêm 5 nhóm widget (`KitMoneyField` + `KitVndInputFormatter`, `KitPhoneField` + `KitVnPhone`/`KitVnPhoneInputFormatter`, `KitOtpField`, `KitSelectField`/`showKitSelectSheet`/`showKitMultiSelectSheet`/`KitSelectOption`, `KitDateField`/`KitDateRangeField`), 5 file `*_preview.dart` dùng `KitPreview`, 5 trang gallery đăng ký trong `gallery_page.dart`, và 5 file test (+52 test ở gốc, mở rộng smoke test `gallery_page_test.dart` kiểm đủ 18 trang M2–M4 ở `320×568` + chữ `2.0x`).
+- Rà `ponytail-review` bắt và sửa 2 điểm trước cổng kiểm cuối: (1) đặt `kMinInteractiveDimension` (48×48 dp) trên nút xoá `IconButton` của `KitDateField`/`KitDateRangeField`; (2) thay khởi tạo `TextEditingController` trong `Builder` bằng `_OtpPreviewHost` `StatefulWidget` có `dispose()` trong `kit_otp_field_preview.dart`.
+- `dart format --set-exit-if-changed .` (gốc & `example/`): 0 file đổi.
+- `flutter analyze` (gốc & `example/`): No issues found!
+- Guardrails (`package:flutter/material.dart`, `cupertino.dart`, `dart:io` trong `lib/`, `// ignore:` ở file viết tay, không export `*_preview.dart`, không có `dynamic`/`!`/`Colors.`/`print(` trong code M4): sạch.
+- `flutter test` (gốc): 210/210 passed; `(cd example && flutter test)`: 16/16 passed (tổng 226/226 pass).
+- Tiếp theo: **M5** (10 widget Hiển thị & Điều hướng UI — `flash` chủ trì, `pro` subagent cho `KitChart`/`KitExpandableText`). Chưa kiểm chứng trên VM: điện thoại Android thật (1.X), profile mode, SMS OTP autofill / dán từ IME bàn phím native, và iOS.
